@@ -378,13 +378,12 @@ img { max-width: 100%; height: auto; }
 
 .dive-sig { grid-area: sig; align-self: end; }
 .dive-sig .dive-label { margin-top: calc(var(--u) * 0.6); }
-/* At the bottom, the email address as a field like the links: "chris@" small and grey,
-   then BREADBOARDBAY.COM in the red capitals the links use */
+/* At the bottom, the email address as a field like the links: CHRIS@BREADBOARDBAY.COM,
+   all in the red capitals the links use */
 .dive-email { margin: 0; font: 700 calc(var(--u) * 1.05)/1.3 var(--body); letter-spacing: 0.02em; text-transform: uppercase; }
 .dive-email a { color: #B83B25; text-decoration: none; }
 .dive-email a:hover { color: var(--card-ink); }
 .dive-email a:focus-visible { outline: 3px solid #2F6FB5; outline-offset: 2px; }
-.dive-email .at { font-size: 0.8em; font-weight: 600; letter-spacing: 0.02em; color: var(--card-soft); }   /* CHRIS@, in capitals like the rest */
 
 
 /* ------------------------------------------------------------

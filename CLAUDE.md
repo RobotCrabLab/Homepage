@@ -91,7 +91,7 @@ one.
   chosen skill (from the résumé), which changes with the scene, with a row of breadboard holes in whole groups of five
   under it, lined up column for column with the power rail's holes (`alignHoles()` in site.js; a part group fills the left end), across the summary's own
   column only (never beside or under the photo on computers); the links as fields with red values and no icons;
-  and at the bottom EMAIL: chris@BREADBOARDBAY.COM (a mailto link; "CHRIS@" small and grey, the domain in the
+  and at the bottom EMAIL: chris@BREADBOARDBAY.COM (a mailto link; all of it, "CHRIS@" included, in the
   links' red capitals; it replaced the handwritten signature, whose font file is still in `assets/fonts`). No background
   pattern, no ghost photo. On computers the photo is at the left with the fields beside it.
   The card's header is a navy band across its top edge (like a state-issued card), with "Breadboard Bay" in
