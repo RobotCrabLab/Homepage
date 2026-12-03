@@ -476,11 +476,13 @@ img { max-width: 100%; height: auto; }
 .card-cattails { position: absolute; z-index: 0; left: 4%; top: 30%; width: 20%; transform: translateY(-90.6%); pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
 [data-scene="1"] .card-cattails { opacity: 1; }
 .card-cattails svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cattail-ripple { position: absolute; left: 0; top: 90.6%; width: 100%; opacity: 0; transform: translateY(-50%) scale(0.45); will-change: transform, opacity; }
+.cattails-art { position: relative; z-index: 1; }   /* each ring's back half behind the plant, its front half in front */
+.cattail-ripple { position: absolute; z-index: 0; left: 0; top: 90.6%; width: 100%; opacity: 0; transform: translateY(-50%) scale(0.45); will-change: transform, opacity; }
 @media (prefers-reduced-motion: no-preference) {
   .cattail-ripple { animation: cattail-ripple 3.6s ease-out infinite; }
-  .cattail-ripple + .cattail-ripple { animation-delay: -1.8s; }
+  .cattail-ripple.r2 { animation-delay: -1.8s; }
 }
+.cattail-ripple.front { z-index: 2; }
 @keyframes cattail-ripple {
   0%   { transform: translateY(-50%) scale(0.45); opacity: 0; }
   15%  { opacity: 1; }

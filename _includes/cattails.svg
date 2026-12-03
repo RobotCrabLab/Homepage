@@ -1,7 +1,7 @@
 <!-- Cattails far off across the water in the top-left corner of the Leadership scene (behind
      the osprey): their heads are resistors and the leads are the spikes. Thin dark rings ripple
-     out from the stems; each ring is its own element so Safari only moves whole layers. -->
-<span class="card-cattails" aria-hidden="true"><span class="cattail-ripple"><svg focusable="false" viewBox="0 0 60 12"><ellipse cx="30" cy="6" rx="28" ry="5" fill="none" stroke="#14303F" stroke-width="2.2"/></svg></span><span class="cattail-ripple"><svg focusable="false" viewBox="0 0 60 12"><ellipse cx="30" cy="6" rx="28" ry="5" fill="none" stroke="#14303F" stroke-width="2.2"/></svg></span>
+     out from the stems, their back halves behind the plant and front halves in front, so they wrap round it; each ring is its own element so Safari only moves whole layers. -->
+<span class="card-cattails" aria-hidden="true"><span class="cattail-ripple r1 back"><svg focusable="false" viewBox="0 0 60 12"><path d="M2 6 A28 5 0 0 1 58 6" fill="none" stroke="#14303F" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="cattail-ripple r2 back"><svg focusable="false" viewBox="0 0 60 12"><path d="M2 6 A28 5 0 0 1 58 6" fill="none" stroke="#14303F" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="cattail-ripple r1 front"><svg focusable="false" viewBox="0 0 60 12"><path d="M2 6 A28 5 0 0 0 58 6" fill="none" stroke="#14303F" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="cattail-ripple r2 front"><svg focusable="false" viewBox="0 0 60 12"><path d="M2 6 A28 5 0 0 0 58 6" fill="none" stroke="#14303F" stroke-width="2.2" stroke-linecap="round"/></svg></span>
 <svg class="cattails-art" focusable="false" viewBox="0 0 60 64" overflow="visible">
 <path d="M18 58 A12 2.6 0 0 1 42 58" fill="none" stroke="#14303F" stroke-width="2.2" stroke-linecap="round"/>
 <g stroke="#14303F" stroke-width="2.6" stroke-linejoin="round">
