@@ -47,6 +47,9 @@ one.
 - `breadboard-drawing.svg`: a stylized engineering drawing of a half-size (400-point) breadboard (top view,
   front view, an enlarged detail of one five-hole strip, real dimensions in mm, a title block "Breadboard Bay,
   DWG NO. BBB-001, drawn: Chris"), in the "Welcome to Breadboard Bay" post. Uses the text color.
+- `cattails.svg`: three cattails whose heads are resistors (color bands, the top lead is the spike), with a
+  thin dark ring at the waterline and two more rippling out from the stems. Far off in the top-left corner of
+  the Leadership scene, small as if across the water, behind the osprey.
 - `crab-walker.svg`: a breadboard crab that walks into the footer, blowing bubbles.
 - `dock.svg`: a wooden working pier with rope, a cleat, a life ring and a ladder, at the water
   line behind the boater ID (computers only).
@@ -102,7 +105,8 @@ one.
   Skills, Resume, Hobbies, Posts and Email are as dark as the name, the other labels grey.
   The link fields (on computers and sideways phones Posts comes first, then Resume and Hobbies): Resume links to the résumé, Hobbies to Photography (both side by side), and Posts lists
   the four newest posts and projects, newest first, each its own link, with titles as written (not capitals). The three scenes:
-  1. Osprey on its branch in the background. Each time this scene comes up, the osprey dives for its fish
+  1. Osprey on its branch in the background, and the cattails far off in the top-left corner (20% of the photo's
+     width, 32% on phones; their waterline 30% down), behind the bird. Each time this scene comes up, the osprey dives for its fish
      (`dive()` in site.js, about 6.2 seconds, none with reduced motion): the branch starts empty, the bird glides
      off left, dives behind him with talons out, splashes into the water and flies back to the branch carrying
      the fish. As it comes in to land it turns round to face left: the carrying drawing turns edge-on just as its talons touch the branch, and at that instant (while it's a thin line) the perched bird and its fish take over and finish the turn, leaning 16° forward, then tilt smoothly up into the perch (0.25 s each half of the turn, 0.7 s to tilt up). Only one drawing is ever on show, with no blending, and the bird's head, legs and wings stay fixed to its body. `osprey.svg` is in layers (body, branch, fish, legs, fish holes, nodding head) so the bird and fish can turn and tilt while the branch stays still. It lands exactly where it took off (fish on fish) so each dive ends the way it began. Its path is one smooth curve, and while flapping it rides a slow, gentle wave (about

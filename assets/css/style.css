@@ -421,7 +421,7 @@ img { max-width: 100%; height: auto; }
 [data-scene="3"] .card-fish-2, [data-scene="3"] .card-fish-3, [data-scene="3"] .card-jelly { opacity: 1; }
 /* Only the scenes listed in data-live keep moving (site.js lists the one on show, plus
    the one fading out). The rest hold still until they're shown again. */
-.scenes:not([data-live~="1"]) .osprey-nod,
+.scenes:not([data-live~="1"]) :is(.osprey-nod, .cattail-ripple),
 .scenes:not([data-live~="2"]) .card-auv,
 .scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly),
 .scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly) * { animation-play-state: paused; }
@@ -470,6 +470,22 @@ img { max-width: 100%; height: auto; }
 .card-dive svg.on { visibility: visible; }   /* site.js marks the pose on show */
 .card-splash svg { display: block; width: 100%; height: auto; overflow: visible; }
 .scenes:not([data-scene="1"]) :is(.card-dive, .card-splash) { opacity: 0; }
+
+/* Far-off cattails in the top-left corner, behind the osprey, small as if across the water.
+   Two thin dark rings spread from the stems and fade, half a cycle apart. */
+.card-cattails { position: absolute; z-index: 0; left: 4%; top: 30%; width: 20%; transform: translateY(-90.6%); pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
+[data-scene="1"] .card-cattails { opacity: 1; }
+.card-cattails svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cattail-ripple { position: absolute; left: 0; top: 90.6%; width: 100%; opacity: 0; transform: translateY(-50%) scale(0.45); will-change: transform, opacity; }
+@media (prefers-reduced-motion: no-preference) {
+  .cattail-ripple { animation: cattail-ripple 3.6s ease-out infinite; }
+  .cattail-ripple + .cattail-ripple { animation-delay: -1.8s; }
+}
+@keyframes cattail-ripple {
+  0%   { transform: translateY(-50%) scale(0.45); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-50%) scale(1.05); opacity: 0; }
+}
 
 /* The jelly swims through the back of scene 3. Each trip it enters from the left or
    right edge about a quarter of the way up and pulses upward at about 40 degrees across
@@ -918,6 +934,7 @@ img { max-width: 100%; height: auto; }
    printed ID card, with the photo upright at the left (below).
    ------------------------------------------------------------ */
 @media screen and (max-width: 40rem) {
+  .card-cattails { width: 32%; }   /* the photo is narrower, so the cattails take more of it */
   html { min-height: 100svh; }   /* the water still fills the screen when the page itself can't scroll */
   body {
     --sheet-h: calc(100svh - 1.5rem);
