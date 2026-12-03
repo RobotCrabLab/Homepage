@@ -421,7 +421,7 @@ img { max-width: 100%; height: auto; }
 [data-scene="3"] .card-fish-2, [data-scene="3"] .card-fish-3, [data-scene="3"] .card-jelly { opacity: 1; }
 /* Only the scenes listed in data-live keep moving (site.js lists the one on show, plus
    the one fading out). The rest hold still until they're shown again. */
-.scenes:not([data-live~="1"]) :is(.osprey-nod, .cattail-ripple),
+.scenes:not([data-live~="1"]) :is(.osprey-nod, .cattail-ripple, .cattail-stalk),
 .scenes:not([data-live~="2"]) .card-auv,
 .scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly),
 .scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly) * { animation-play-state: paused; }
@@ -477,12 +477,25 @@ img { max-width: 100%; height: auto; }
 [data-scene="1"] .card-cattails { opacity: 1; }
 .card-cattails svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cattails-art { position: relative; z-index: 1; }   /* each ring's back half behind the plant, its front half in front */
+.cattail-stalk, .cattail-front { position: absolute; inset: 0; z-index: 1; }
+/* Each cattail sways from where its stem meets the water; the leaves stay still */
+.cattail-stalk { will-change: transform; }
+.cattail-stalk.s1 { transform-origin: 40% 90.6%; }
+.cattail-stalk.s2 { transform-origin: 50% 90.6%; }
+.cattail-stalk.s3 { transform-origin: 60% 90.6%; }
 .cattail-ripple { position: absolute; z-index: 0; left: 0; top: 90.6%; width: 100%; opacity: 0; transform: translateY(-50%) scale(0.45); will-change: transform, opacity; }
 @media (prefers-reduced-motion: no-preference) {
   .cattail-ripple { animation: cattail-ripple 3.6s ease-out infinite; }
   .cattail-ripple.r2 { animation-delay: -1.8s; }
+  .cattail-stalk { animation: cattail-sway 4.2s ease-in-out infinite alternate; }
+  .cattail-stalk.s2 { animation-duration: 5s; animation-delay: -1.6s; }
+  .cattail-stalk.s3 { animation-duration: 4.6s; animation-delay: -3.1s; }
 }
 .cattail-ripple.front { z-index: 2; }
+@keyframes cattail-sway {
+  from { transform: rotate(-3deg); }
+  to   { transform: rotate(3deg); }
+}
 @keyframes cattail-ripple {
   0%   { transform: translateY(-50%) scale(0.45); opacity: 0; }
   15%  { opacity: 1; }

@@ -49,7 +49,8 @@ one.
   DWG NO. BBB-001, drawn: Chris"), in the "Welcome to Breadboard Bay" post. Uses the text color.
 - `cattails.svg`: three cattails whose heads are resistors (color bands, the top lead is the spike), with a
   thin dark ring at the waterline and two more rippling out from the stems (back halves behind the plant,
-  front halves in front, so they wrap round it). Far off in the top-left corner of
+  front halves in front, so they wrap round it). Each cattail is its own layer and sways gently (±3°) from
+  where it meets the water; the leaves hold still. Far off in the top-left corner of
   the Leadership scene, small as if across the water, behind the osprey.
 - `crab-walker.svg`: a breadboard crab that walks into the footer, blowing bubbles.
 - `dock.svg`: a wooden working pier with rope, a cleat, a life ring and a ladder, at the water
