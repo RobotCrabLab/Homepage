@@ -3,43 +3,37 @@ title: Photography
 permalink: /photography
 layout: default
 ---
-<!-- Each photo is shown as an instant print about half the window's height, so "sizes"
-     below tells the browser how wide that is and it fetches the small copy unless the
-     screen really needs the large one. Selecting a photo opens the large one (site.js). -->
-<section class="prose-page">
-  <header class="wrap page-head">
-    <h1>Photography</h1>
-    <p class="lede">Mostly birds, plus the occasional boat ride and one very sleepy dog. Select a photo to see it full size.</p>
-  </header>
+<!-- Photos share each row in proportion to their shape, so every photo in a row is the same height
+     and nothing is cropped. --r is a photo's width divided by its height. Selecting a photo opens
+     the large copy (site.js). -->
+<header class="page-head">
+  <h1>Photography</h1>
+  <p class="lede">Mostly birds, plus the occasional boat ride and one very sleepy dog. Select a photo to see it full size.</p>
+</header>
 
-  <div class="wrap wrap-wide">
+<div class="page-body">
   <ul class="gallery">
     {% for photo in site.data.photos %}
     {% assign base = photo.file | split: "." | first %}
     {% assign large = '/assets/images/photography/' | append: photo.file | relative_url %}
     {% assign small = '/assets/images/photography/' | append: base | append: '-sm.jpg' | relative_url %}
-    <li class="shot{% if photo.wide %} shot-wide{% endif %}" id="{{ base }}">
+    <li class="shot" id="{{ base }}" style="--r: calc({{ photo.width }} / {{ photo.height }})">
       <figure>
         <a class="shot-link" href="{{ large }}" data-title="{{ photo.title }}" data-note="{{ photo.note }}">
-          <img src="{{ small }}"
-               srcset="{{ small }} 900w, {{ large }} 2000w"
-               sizes="(max-width: 40rem) calc(100vw - 6rem), (max-height: 500px) calc((100vh - 1.5rem) * {{ photo.width }} / {{ photo.height }} / 2), calc((85vh - 11rem) * {{ photo.width }} / {{ photo.height }} / 2)"
-               width="{{ photo.width }}" height="{{ photo.height }}" style="--r: {{ photo.width }} / {{ photo.height }}"
-               alt="{{ photo.alt | escape }}" loading="{% if forloop.index > 2 %}lazy{% else %}eager{% endif %}" decoding="async">
+          <img src="{{ small }}" srcset="{{ small }} 900w, {{ large }} 2000w"
+               sizes="{% if photo.wide %}(max-width: 60rem) 100vw, 60vw{% else %}(max-width: 40rem) 100vw, 33vw{% endif %}"
+               width="{{ photo.width }}" height="{{ photo.height }}"
+               alt="{{ photo.alt | escape }}" loading="{% if forloop.index > 3 %}lazy{% else %}eager{% endif %}" decoding="async">
         </a>
-        <figcaption>
-          <span class="shot-title">{{ photo.title }}</span>
-          {% if photo.note %}<span class="shot-note">{{ photo.note }}</span>{% endif %}
-        </figcaption>
+        <figcaption><strong>{{ photo.title }}</strong>{% if photo.note %}<span>{{ photo.note }}</span>{% endif %}</figcaption>
       </figure>
     </li>
     {% endfor %}
   </ul>
-  </div>
-</section>
+</div>
 
 <dialog class="viewer" aria-label="Photo viewer">
-  <form method="dialog"><button class="viewer-close" aria-label="Close">Close</button></form>
+  <form method="dialog"><button class="viewer-close">Close</button></form>
   <img class="viewer-img" alt="">
   <p class="viewer-caption"></p>
 </dialog>

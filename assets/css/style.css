@@ -1,80 +1,66 @@
 /* ============================================================
-   Breadboard Bay
+   Breadboard Bay: the harbor chart design
 
-    1. Fonts, colors and sizes
-    2. Base
-    3. The bay: sky, water, pier, "Built by Chris" and the crab
-    4. Changing pages
-    5. Home: the boater ID card
-    6. Home: the photo's scenes and creatures
-    7. Sheets: the logbook paper every other page sits on
-    8. Words on a page: headings, lists, posts and projects
-    9. Resume
-   10. Photography
-   11. Page not found
-   12. Phones, upright
-   13. Phones, sideways
-   14. Print
-
-   Dark mode follows the device's setting. Each dark change sits right under the thing
-   it changes, in a "prefers-color-scheme: dark" block.
-   Anything marked "@media screen" is the bay and its paper; printed pages skip all of
-   that and come out as plain documents.
+   1. Fonts and colors
+   2. Base
+   3. Header and footer
+   4. Home
+   5. The bay chart
+   6. Page headings, buttons, shared pieces
+   7. Résumé
+   8. Photography
+   9. Posts
+   10. Phones
+   11. Print
    ============================================================ */
 
 /* ------------------------------------------------------------
-   1. Fonts, colors and sizes
+   1. Fonts and colors
    ------------------------------------------------------------ */
-@font-face {
-  font-family: "Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/fraunces.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Work Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/work-sans.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Work Sans"; font-style: italic; font-weight: 100 900; font-display: swap;
-  src: url("../fonts/work-sans-italic.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/libre-franklin.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("../fonts/libre-franklin-italic.woff2") format("woff2"); }
+@font-face { font-family: "Libre Caslon Text"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/libre-caslon-italic.woff2") format("woff2"); }
 
+/* The colors of a printed nautical chart: white for deep water, blues for shallow water, buff for
+   land, and magenta for anything to notice (links and buttons) */
 :root {
-  --paper: #E5E7E9;        /* light grey page background */
-  --ink: #14303F;
-  --muted: #4E6169;
-  --shell: #D9442B;        /* mascot red: the jelly and accents */
-  --link: #B83B25;         /* deeper red for text links and the button, readable on grey */
-  --shell-ink: #FFFFFF;
-  --tide: #D5DBDE;         /* quiet panels, a step darker than the page */
-  --rule: #C3CBCF;
-
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
-  --body: "Work Sans", "Helvetica Neue", Arial, sans-serif;
-
-  --measure: 42rem;
-  --gutter: clamp(1rem, 4vw, 2rem);
-  --step--1: 0.875rem;
-  --step-0: 1.0625rem;
-  --step-1: 1.3125rem;
-  --step-2: 1.75rem;
-  --step-3: clamp(2.25rem, 5vw, 3rem);
-
-  color-scheme: light;
+  color-scheme: light dark;
+  --page: #FFFFFF;
+  --ink: #1C2B36;
+  --muted: #4C6070;
+  --mark: #9C1458;          /* links, the current page, Moss Landing's ring */
+  --button: #9C1458;
+  --button-ink: #FFFFFF;
+  --deep: #FFFFFF;
+  --mid: #E1F0F6;
+  --shoal: #BFDDEA;
+  --line: #BFDDEA;          /* thin rules */
+  --contour: #5E93AD;
+  --sea-ink: #2F637D;       /* the names written on the water */
+  --land: #F1DFA4;
+  --shore: #1C2B36;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --sea-type: "Libre Caslon Text", Georgia, serif;
+  /* side margins: they grow on very wide windows so the text stays in a 1296px column */
+  --pad: max(clamp(1.25rem, 5vw, 4.5rem), (100vw - 81rem) / 2);
 }
+/* The same chart at night */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0F2029;
-    --ink: #E3ECEA;
-    --muted: #93A7AE;
-    --shell: #FF6E52;
-    --link: #FF6E52;
-    --shell-ink: #0F2029;
-    --tide: #17323E;
-    --rule: #2A4653;
-    color-scheme: dark;
+    --page: #0F1E29;
+    --ink: #E6EEF2;
+    --muted: #A3B6C2;
+    --mark: #F29AC4;
+    --button: #F29AC4;
+    --button-ink: #2A0717;
+    --deep: #0F1E29;
+    --mid: #16303F;
+    --shoal: #1F4458;
+    --line: #2B4A5C;
+    --contour: #4C7F98;
+    --sea-ink: #A9D0E2;
+    --land: #4B4429;
+    --shore: #D9CB95;
   }
 }
 
@@ -82,1011 +68,261 @@
    2. Base
    ------------------------------------------------------------ */
 *, *::before, *::after { box-sizing: border-box; }
-
-html { -webkit-text-size-adjust: 100%; }
-
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: var(--step-0);
-  line-height: 1.7;
-  font-optical-sizing: auto;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); overflow-wrap: break-word; }
 main { flex: 1; }
 main:focus { outline: none; }
-
-h1, h2, h3 {
-  font-family: var(--display);
-  font-variation-settings: "SOFT" 50;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 700;
-  text-wrap: balance;
-}
-
-a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
-
-:focus-visible { outline: 3px solid var(--shell); outline-offset: 3px; border-radius: 2px; }
-
-img { max-width: 100%; height: auto; }
-
-.wrap {
-  width: 100%;
-  max-width: calc(var(--measure) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-}
-
-.skip {
-  position: absolute; left: -999px; top: 0.5rem;
-  background: var(--ink); color: var(--paper); padding: 0.5rem 0.75rem; z-index: 10;
-}
-.skip:focus { left: 0.5rem; }
-
-.button {
-  display: inline-block;
-  background: var(--link); color: var(--shell-ink);
-  font-family: var(--display); font-weight: 600; font-size: var(--step-0);
-  text-decoration: none; padding: 0.65rem 1.15rem; border-radius: 999px;
-}
-.button:hover { filter: brightness(0.94); }
-.text-link { font-family: var(--display); font-weight: 600; color: var(--ink); }
-
-.lede { font-size: var(--step-1); line-height: 1.5; color: var(--muted); margin: 0.75rem 0 0; max-width: 34em; }
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: clamp(2.125rem, 1.45rem + 2.9vw, 3.5rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { font-size: 1.875rem; }
+p { margin: 0; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--mark); text-underline-offset: 0.2em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 2; padding: 0.75rem 1rem; background: var(--button); color: var(--button-ink); }
+.skip:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ------------------------------------------------------------
-   3. The bay
-   Every page stands alone in a pastel bay: a cream sky, a soft wave at the water line
-   15% of the way down, and water that deepens toward the bottom. The pier stands at the
-   water line, and the page's card or paper floats just under it, in front of the pilings.
+   3. Header and footer
    ------------------------------------------------------------ */
-.home-dock, .home-water { display: none; }   /* print */
-@media screen {
-  body {
-    --sea-sky: #FBF3E4; --sea-top: #D6EBE6; --sea-bottom: #9CC3CF;
-    --sea-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5 V16 H0 Z' fill='%23D6EBE6'/%3E%3Cpath d='M-24 5 Q-12 10 0 5 Q12 0 24 5 T48 5 T72 5' fill='none' stroke='%235E8FA0' stroke-width='2.5'/%3E%3C/svg%3E");
-    /* The boater ID is as wide as fits the window, the pier a little wider, and the paper
-       on other pages as tall as the card */
-    --card-w: min(100vw - 2 * var(--gutter), 60rem, (85svh - 11rem) * 1.6);
-    --dock-w: min(100vw - 2 * var(--gutter), 64rem, var(--card-w) * 1.087);
-    --sheet-h: calc(85svh - 11rem);
-    background:
-      linear-gradient(to bottom, var(--sea-sky) 0 calc(15svh + 10px), var(--sea-top) calc(15svh + 10px), var(--sea-bottom) 100svh) no-repeat,
-      var(--sea-bottom);
-  }
-  main { display: flex; flex-direction: column; padding-top: calc(15svh + 1rem); }
+.site-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: 0.875rem var(--pad); border-bottom: 1px solid var(--line); }
+.site-name { padding-block: 0.5rem; color: var(--ink); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.site-nav { display: flex; gap: clamp(1.125rem, 2.4vw, 2.125rem); }
+.site-nav a { padding-block: 0.75rem 0.5625rem; border-bottom: 3px solid transparent; color: var(--ink); font-size: 1rem; font-weight: 500; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { border-bottom-color: var(--mark); }
 
-  /* The water's surface: a filled wave drifting slowly back and forth, half a wave each
-     way. It covers the ends of the pier's columns; the ladder stands in front of it. */
-  .home-water {
-    display: block; position: absolute; z-index: 1; left: 0; right: 0; top: calc(15svh - 5px);
-    height: 16px; overflow: hidden; pointer-events: none;
-  }
-  .home-water::before {
-    content: ""; position: absolute; inset: 0 -48px; background: var(--sea-wave) 0 0 / 48px 16px repeat-x;
-    will-change: transform; animation: water-drift 5s ease-in-out infinite alternate;
-  }
-  .home-dock {
-    display: block; position: absolute; z-index: 0; left: calc(50% - var(--dock-w) / 2);
-    top: calc(15svh - var(--dock-w) * 135 / 1024); width: var(--dock-w); height: auto; overflow: visible;
-  }
-  .home-dock-front { z-index: 2; }
-}
-@keyframes water-drift { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
-@media (prefers-reduced-motion: reduce) { .home-water::before { animation: none; } }
-/* At dusk in dark mode, so the pier's navy outlines still show */
-@media (prefers-color-scheme: dark) {
-  body {
-    --sea-sky: #4B5A7C; --sea-top: #4F8291; --sea-bottom: #2C5062;
-    --sea-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cpath d='M0 5 Q12 0 24 5 T48 5 V16 H0 Z' fill='%234F8291'/%3E%3Cpath d='M-24 5 Q-12 10 0 5 Q12 0 24 5 T48 5 T72 5' fill='none' stroke='%239CC7D1' stroke-width='2.5'/%3E%3C/svg%3E");
-  }
-}
-
-/* "Built by Chris" and the crab, in the same column as the pier */
-.site-footer { position: relative; z-index: 3; padding-block: 2rem 1rem; overflow-x: clip; }
-.site-footer .wrap { max-width: calc(64rem + 2 * var(--gutter)); }
-.built-by { margin-block: 0; font-size: var(--step--1); }
-
-/* The breadboard crab walks in along the bottom of the page (site.js sets the classes) */
-.crab-track { position: relative; margin-top: 1.75rem; --bubble: #14303F; }
-.crab-walker {
-  --crab-line: #14303F;
-  --crab-limb: #14303F;
-  display: block; width: 4.5rem; height: auto; overflow: visible;
-}
-@media (prefers-color-scheme: dark) {
-  .crab-track { --bubble: #E3ECEA; }
-  .crab-walker { --crab-limb: #E3ECEA; }
-}
-.crab-limbs { fill: none; stroke: var(--crab-limb); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.crab-board { fill: #D9442B; stroke: var(--crab-line); stroke-width: 3; }
-.crab-divider { stroke: var(--crab-line); stroke-width: 1.2; opacity: 0.45; }
-.crab-holes, .crab-pupil { fill: var(--crab-line); }
-.crab-eye { fill: #FFFFFF; stroke: var(--crab-line); stroke-width: 3; }
-
-.crab-walker.crab-ready { transition: transform 4s cubic-bezier(.25,.6,.3,1); }
-.crab-walker.crab-out { transform: translateX(110vw); }
-.crab-walker.crab-ready.crab-out { transition-duration: 3.3s; transition-timing-function: cubic-bezier(.5,0,.75,.6); }
-.crab-moving .crab-leg { transform-box: fill-box; transform-origin: 50% 0%; }
-.crab-moving .leg-a { animation: crab-step-a 0.22s steps(2) infinite; }
-.crab-moving .leg-b { animation: crab-step-b 0.22s steps(2) infinite; }
-.crab-arrived .crab-pincer { transform-box: fill-box; transform-origin: 50% 100%; animation: crab-pinch 0.5s ease-in-out 2; }
-@keyframes crab-step-a { 50% { transform: rotate(12deg); } }
-@keyframes crab-step-b { 50% { transform: rotate(-12deg); } }
-@keyframes crab-pinch { 50% { transform: scaleX(0.55); } }
-/* Bubbles appear over the crab as it walks in and rise straight up from that spot */
-.crab-bubble {
-  position: absolute; pointer-events: none; overflow: visible;
-  fill: none; stroke: var(--bubble); stroke-width: 1.6; stroke-linecap: round;
-  opacity: 0; animation: bubble-rise 1.8s ease-out forwards;
-}
-@keyframes bubble-rise {
-  0%   { opacity: 0; transform: translateY(0); }
-  15%  { opacity: 1; }
-  75%  { opacity: 0.8; }
-  100% { opacity: 0; transform: translateY(-48px); }
-}
+/* The page ends at the shore */
+.site-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 4rem; padding: 3rem var(--pad); padding-bottom: max(3rem, env(safe-area-inset-bottom)); border-top: 2px solid var(--shore); background: var(--land); }
+.site-foot a { color: var(--ink); text-decoration-color: var(--mark); text-decoration-thickness: 2px; }
+.site-foot a:hover { color: var(--mark); }
+.foot-mail { display: inline-block; padding-block: 0.25rem; font-size: clamp(1.25rem, 0.95rem + 1.4vw, 2rem); font-weight: 700; line-height: 1.4; }
+.foot-links { display: flex; gap: 1.75rem; }
 
 /* ------------------------------------------------------------
-   4. Changing pages
-   While one page leaves and the next arrives (site.js), nothing shows above the water's
-   surface and the window can't scroll. The new page rises behind "Built by Chris" and
-   the crab.
+   4. Home
    ------------------------------------------------------------ */
-@media screen {
-  .page-moving { overflow: hidden; }
-  .page-moving main { position: relative; z-index: 3; clip-path: inset(calc(15svh + 6px) -100vw -100vh -100vw); }
-}
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border-bottom: 1px solid var(--line); }
+.hero-words { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.5rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5.5rem) var(--pad); }
+.hero-words h1 { font-size: clamp(2.125rem, 1.1rem + 2.7vw, 3.5rem); }
+.hero-words p { max-width: 56ch; font-size: 1.125rem; }
+.hero-chart { position: relative; min-height: clamp(26rem, 46vw, 43rem); overflow: hidden; }
+.areas, .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 3.5rem; padding-inline: var(--pad); }
+.areas { padding-block: 3.5rem; border-bottom: 1px solid var(--line); background: var(--mid); }
+.areas h2 { margin-bottom: 0.625rem; font-size: 1.5rem; }
+.band { padding: 4.5rem var(--pad); }
+.ruled { border-top: 1px solid var(--line); }
+.split { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.6fr); gap: 1.75rem 4rem; align-items: start; }
+.split-head h2 + p { margin-top: 0.5rem; }
+.jobs li { display: grid; grid-template-columns: 11.875rem minmax(0, 1fr); gap: 0.125rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.jobs li:first-child { padding-top: 0.25rem; border-top: 0; }
+.job-when { color: var(--muted); }
+.job-what strong { display: block; font-size: 1.1875rem; }
+.trio { padding-bottom: 4.5rem; }
+.trio h2 { margin-bottom: 0.875rem; font-size: 1.375rem; }
+.trio p + p { margin-top: 0.75rem; }
+.home-photos { padding-top: 0; }
+.row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 1.375rem; }
 
 /* ------------------------------------------------------------
-   5. Home: the boater ID card
-   A white card, always 1.6 times as wide as it is tall, laid out like a printed ID: a
-   navy band with a breadboard power rail under it, the photo, and fields, each a small
-   grey label over a bold capital value. No icons.
-   --card-w is the largest width that fits the window, and everything on the card is
-   sized in --u (1/60 of that width), so its contents scale with it like a picture does.
-   The card keeps its own colors in light and dark mode.
-   (Class names starting "dive-" are parts of the card; it began as a diving card.)
+   5. The bay chart (_includes/bay-chart.svg)
    ------------------------------------------------------------ */
-.scenes { position: relative; z-index: 3; display: grid; justify-items: center; }
-/* The card shows his name, so the page's heading is for screen readers only */
-.scenes h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
-
-.portrait {
-  --card-bg: #FFFFFF; --card-ink: #14303F; --card-soft: #4E6169; --card-pick: #D9442B;
-  --u: calc(var(--card-w) / 60);
-  --photo: calc(var(--u) * 23);
-  display: grid;
-  /* Under the band, laid out like a printed ID: the photo at the left, fields beside it */
-  grid-template-columns: var(--photo) minmax(0, 1fr) auto;
-  grid-template-rows: auto auto auto auto auto auto minmax(0, 1fr);
-  grid-template-areas: "head head head" "photo label no" "photo name name" "photo nav nav" "photo summary summary" "photo links links" "photo sig sig";
-  column-gap: calc(var(--u) * 2); justify-items: stretch;
-  width: var(--card-w); aspect-ratio: 1.6;
-  --pad-t: calc(var(--u) * 0.9); --pad-x: calc(var(--u) * 1.5);   /* the header band reaches out over these to the card's edges */
-  padding: var(--pad-t) var(--pad-x) calc(var(--u) * 1);
-  background: var(--card-bg); color: var(--card-ink);
-  border: calc(var(--u) * 0.25) solid #14303F; border-radius: calc(var(--u) * 1.5);
-}
-
-/* A breadboard power rail runs under the header: a red + line, two rows of holes in
-   groups of five, and a blue - line, with + and - printed at both ends. The header
-   itself shows the signs; its ::after draws the lines and holes between them. Sized in
-   --u, so it scales with the card. */
-.portrait {
-  --rail-h: calc(var(--u) * 1.4); --rail-end: calc(var(--u) * 0.64);
-  --rail-signs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6.4 14'%3E%3Cpath d='M1.4 1.5H5M3.2 -0.3V3.3' stroke='%23D9442B' stroke-width='1'/%3E%3Cpath d='M1.4 12.5H5' stroke='%232F6FB5' stroke-width='1'/%3E%3C/svg%3E") left bottom / var(--rail-end) var(--rail-h) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6.4 14'%3E%3Cpath d='M1.4 1.5H5M3.2 -0.3V3.3' stroke='%23D9442B' stroke-width='1'/%3E%3Cpath d='M1.4 12.5H5' stroke='%232F6FB5' stroke-width='1'/%3E%3C/svg%3E") right bottom / var(--rail-end) var(--rail-h) no-repeat;
-}
-.dive-head::after {
-  content: ""; position: absolute; left: calc(var(--rail-end) + var(--u) * 0.06); right: calc(var(--rail-end) + var(--u) * 0.06); bottom: 0; height: var(--rail-h);
-  background:
-    linear-gradient(#D9442B, #D9442B) 0 calc(var(--u) * 0.1) / 100% calc(var(--u) * 0.1) no-repeat,
-    linear-gradient(#2F6FB5, #2F6FB5) 0 calc(var(--u) * 1.2) / 100% calc(var(--u) * 0.1) no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cg fill='%2314303F'%3E%3Ccircle cx='4' cy='5' r='1.1'/%3E%3Ccircle cx='4' cy='9' r='1.1'/%3E%3Ccircle cx='8' cy='5' r='1.1'/%3E%3Ccircle cx='8' cy='9' r='1.1'/%3E%3Ccircle cx='12' cy='5' r='1.1'/%3E%3Ccircle cx='12' cy='9' r='1.1'/%3E%3Ccircle cx='16' cy='5' r='1.1'/%3E%3Ccircle cx='16' cy='9' r='1.1'/%3E%3Ccircle cx='20' cy='5' r='1.1'/%3E%3Ccircle cx='20' cy='9' r='1.1'/%3E%3C/g%3E%3C/svg%3E") center / calc(var(--u) * 2.4) var(--rail-h) round no-repeat;
-}
-
-/* Header: a navy band across the top of the card, like a state-issued card, with the
-   power rail under it. The band (::before) reaches up and out to the card's edges. */
-.dive-head {
-  --band-gap: calc(var(--u) * 0.7);   /* white between the band and the rail */
-  grid-area: head; position: relative; isolation: isolate; display: flex; justify-content: space-between; align-items: baseline; gap: calc(var(--u) * 1);
-  margin-bottom: calc(var(--u) * 0.6); padding: calc(var(--u) * 0.45) 0 calc(var(--rail-h) + var(--band-gap) + var(--u) * 1.05);
-  background: var(--rail-signs);
-  font-family: var(--display); font-weight: 700; color: #FFFFFF;
-}
-.dive-head::before {
-  content: ""; position: absolute; z-index: -1;
-  top: calc(var(--pad-t) * -1); left: calc(var(--pad-x) * -1); right: calc(var(--pad-x) * -1); bottom: calc(var(--rail-h) + var(--band-gap));
-  background: #14303F; border-radius: calc(var(--u) * 1.25) calc(var(--u) * 1.25) 0 0;
-}
-.dive-org { font-size: calc(var(--u) * 2.6); line-height: 1.1; white-space: nowrap; }
-.dive-kind { flex: none; color: #F2B33D; font-family: var(--body); font-weight: 700; font-size: calc(var(--u) * 1.25); letter-spacing: 0.14em; text-transform: uppercase; }
-
-/* The fields: name and card number, the skills, the chosen skill's summary, the links
-   and a signature */
-.dive-info { display: contents; }
-.dive-label, .dive-fields dt {
-  margin: 0; color: var(--card-soft);
-  font-weight: 600; font-size: calc(var(--u) * 0.8); line-height: 1.3; letter-spacing: 0.12em; text-transform: uppercase;
-}
-.dive-info > .dive-label { grid-area: label; align-self: end; }
-.dive-fields dt, .skills-label, .dive-sig .dive-label { color: var(--card-ink); }   /* Resume, Hobbies, Skills, Posts and Email are as dark as the name */
-.dive-no { grid-area: no; align-self: end; margin: 0; font: 700 calc(var(--u) * 1.15)/1.3 var(--body); letter-spacing: 0.08em; }
-.dive-no span { font-weight: 600; font-size: 0.75em; letter-spacing: 0.1em; color: var(--card-soft); }
-.dive-name {
-  grid-area: name; margin: 0;
-  font-family: var(--body); font-weight: 800; font-size: calc(var(--u) * 3); line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase;
-}
-
-/* The skills are plain capital words; the chosen one is dark with a thin red box round it */
-.scene-nav { grid-area: nav; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: calc(var(--u) * 0.15) calc(var(--u) * 0.8); margin-top: calc(var(--u) * 0.75); }
-.skills-label { grid-column: 1 / -1; margin-bottom: calc(var(--u) * 0.1); }
-.scene-button {
-  display: block; padding: calc(var(--u) * 0.2) calc(var(--u) * 0.4); border: 2px solid transparent; border-radius: calc(var(--u) * 0.3);
-  background: none; color: #A1AEB4; text-align: left; cursor: pointer;
-  font: 700 calc(var(--u) * 1.1)/1.15 var(--body); letter-spacing: 0.02em; text-transform: uppercase;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-.scene-nav .scene-button:first-of-type { margin-left: calc(var(--u) * -0.4 - 2px); }   /* the first word's letters stay in line with the label */
-.scene-button:hover { color: var(--card-ink); }
-.scene-button[aria-pressed="true"] { color: var(--card-ink); border-color: var(--card-pick); cursor: default; }
-.scene-button:focus-visible { outline: 3px solid #2F6FB5; outline-offset: 3px; }
-
-/* A short summary of the chosen skill, from the resume. All three share one spot, so
-   the card doesn't shift when the scene changes. */
-.dive-summary { grid-area: summary; display: grid; margin-top: calc(var(--u) * 0.6); min-width: 0; }
-.dive-summary p { grid-area: 1 / 1; margin: 0; visibility: hidden; font-size: calc(var(--u) * 0.95); line-height: 1.45; }
-[data-scene="1"] .summary-1, [data-scene="2"] .summary-2, [data-scene="3"] .summary-3 { visibility: visible; }
-/* Under the summary, one row of breadboard holes lined up with the power rail's holes above
-   (same groups of five, same spacing, in the same columns), across the summary's own column
-   (a part group at the left, whole groups to the right). site.js works out the rail's spacing and where the whole
-   groups start and end (--hole-t, --hole-l, --hole-r). */
-.dive-summary::after {
-  content: ""; grid-area: 2 / 1; height: calc(var(--u) * 0.6);
-  margin: calc(var(--u) * 0.7) var(--hole-r, 0px) 0 var(--hole-l, 0px);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 6'%3E%3Cg fill='%2314303F'%3E%3Ccircle cx='4' cy='3' r='1.1'/%3E%3Ccircle cx='8' cy='3' r='1.1'/%3E%3Ccircle cx='12' cy='3' r='1.1'/%3E%3Ccircle cx='16' cy='3' r='1.1'/%3E%3Ccircle cx='20' cy='3' r='1.1'/%3E%3C/g%3E%3C/svg%3E") var(--hole-x, 0px) 0 / var(--hole-t, calc(var(--u) * 2.4)) 100% repeat-x;
-}
-
-/* The links are fields too, with red values: Resume and Hobbies side by side, then
-   Posts across the full width, listing the four newest posts and projects */
-.dive-fields { grid-area: links; display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(var(--u) * 1.5); margin: 0; min-width: 0; }
-.dive-fields > div { position: relative; min-width: 0; margin-top: calc(var(--u) * 0.6); }
-.dive-fields > div:nth-child(n+3) { grid-column: 1 / -1; }
-.dive-fields > .dive-posts { order: -1; }   /* Posts first, then Resume and Hobbies side by side under it (phones place them by grid area instead) */
-/* The newest post's title can be any length, so a long one is cut off with dots */
-.dive-fields dd {
-  margin: 0; min-width: 0; font: 700 calc(var(--u) * 1.05)/1.3 var(--body); letter-spacing: 0.02em; text-transform: uppercase;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
-}
-.dive-fields a { color: #B83B25; text-decoration: none; }
-.dive-fields a::after { content: ""; position: absolute; inset: 0; }
-.dive-fields > div:hover a { color: var(--card-ink); }
-/* Each of the four posts is its own link, one per line */
-.dive-posts dd { line-height: 1.22; text-transform: none; letter-spacing: 0; }   /* post titles as written, not in capitals */
-.dive-posts dd:nth-of-type(n+5) { display: none; }   /* the four newest; upright phones show as many as fit */
-.dive-posts a::after { content: none; }
-.dive-fields > .dive-posts:hover a { color: #B83B25; }
-.dive-fields > .dive-posts a:hover { color: var(--card-ink); }
-.dive-fields a:focus-visible { outline: 3px solid #2F6FB5; outline-offset: 2px; }
-
-.dive-sig { grid-area: sig; align-self: end; }
-.dive-sig .dive-label { margin-top: calc(var(--u) * 0.6); }
-/* At the bottom, the email address as a field like the links: CHRIS@BREADBOARDBAY.COM,
-   all in the red capitals the links use */
-.dive-email { margin: 0; font: 700 calc(var(--u) * 1.05)/1.3 var(--body); letter-spacing: 0.02em; text-transform: uppercase; }
-.dive-email a { color: #B83B25; text-decoration: none; }
-.dive-email a:hover { color: var(--card-ink); }
-.dive-email a:focus-visible { outline: 3px solid #2F6FB5; outline-offset: 2px; }
-
+.bay-chart { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--sans); }
+.sea-shoal { fill: var(--shoal); }
+.sea-mid { fill: var(--mid); }
+.sea-deep { fill: var(--deep); }
+.contours { fill: none; stroke: var(--contour); stroke-width: 0.7; }
+.contours .index { stroke-width: 1.3; }
+.land { fill: var(--land); stroke: var(--shore); stroke-width: 1.6; stroke-linejoin: round; }
+.sea-name { fill: var(--sea-ink); font-family: var(--sea-type); font-style: italic; }
+.bay-name { font-size: 25px; letter-spacing: 4px; }
+.canyon-name { font-size: 21px; letter-spacing: 1px; stroke: var(--deep); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.mark-ring { fill: none; stroke: var(--mark); stroke-width: 2; }
+.mark-dot { fill: var(--mark); }
+.place { fill: var(--ink); font-size: 17px; font-weight: 700; }
 
 /* ------------------------------------------------------------
-   6. Home: the photo's scenes and creatures
-   The photo frame clips everything inside it. Sizes inside are in cqw (1% of the
-   photo's width), so the scene scales with the photo.
+   6. Page headings, buttons, shared pieces
    ------------------------------------------------------------ */
-.portrait-card {
-  grid-area: photo; position: relative; margin: 0; width: var(--photo); aspect-ratio: 21 / 25.4;
-  overflow: hidden; isolation: isolate; container-type: inline-size;
-  border: calc(var(--u) * 0.25) solid #14303F; border-radius: calc(var(--u) * 1.5);
-}
-/* Behind him, one solid color: the deepest blue of the bay (the bottom of its gradient),
-   which follows light and dark mode */
-.portrait-wash { position: absolute; inset: 0; background: var(--sea-bottom, #9CC3CF); }
-/* The osprey and its nodding head get their own layers, so the nod never makes the
-   browser repaint the rest of the photo */
-.card-osprey, .osprey-nod, .osprey-back, .osprey-front, .osprey-head-turn { will-change: transform; }
-
-/* A big portrait bust: he fills most of the frame, cropped at the bottom edge. The
-   microscope slides in from the right, in front of him. */
-.portrait-me { position: absolute; z-index: 1; left: 12%; bottom: -14cqw; width: 78%; height: auto; }
-.card-scope {
-  position: absolute; z-index: 3; left: 12%; bottom: -14cqw; width: 78%; height: auto; overflow: visible;
-  transform: translateX(118%); transition: transform 0.9s cubic-bezier(.3, .8, .3, 1);
-}
-
-/* Scene 1: the osprey. Scene 2: the AUV and the microscope. Scene 3: the fish and
-   the jelly. data-scene on the section picks one, and the others fade out. */
-.card-osprey, .card-fish-2, .card-fish-3, .card-jelly { opacity: 0; transition: opacity 0.6s ease; }
-.card-auv { opacity: 0; transition: opacity 0.8s ease 0.2s; }
-[data-scene="1"] .card-osprey { opacity: 1; }
-[data-scene="2"] .card-auv { opacity: 1; }
-[data-scene="2"] .card-scope { transform: translateX(0); }
-[data-scene="3"] .card-fish-2, [data-scene="3"] .card-fish-3, [data-scene="3"] .card-jelly { opacity: 1; }
-/* Only the scenes listed in data-live keep moving (site.js lists the one on show, plus
-   the one fading out). The rest hold still until they're shown again. */
-.scenes:not([data-live~="1"]) :is(.osprey-nod, .cattail-ripple, .cattail-stalk),
-.scenes:not([data-live~="2"]) .card-auv,
-.scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly),
-.scenes:not([data-live~="3"]) :is(.card-fish-2, .card-fish-3, .card-jelly) * { animation-play-state: paused; }
-/* The school of five small fish that darts across each time Science comes up
-   (site.js adds them, starting just off the right edge, and removes them once across).
-   They swim behind him and fade out with the rest of the scene if it changes. */
-.card-school { position: absolute; inset: 0; z-index: 0; pointer-events: none; transition: opacity 0.6s ease; }
-.card-school .school-fish { position: absolute; left: 100%; }
-.card-school svg { display: block; width: 100%; height: auto; overflow: visible; }
-.scenes:not([data-scene="3"]) .card-school { opacity: 0; }
-
-/* The osprey perches behind him, facing in from the right, with its branch running off
-   the photo's right edge. site.js sizes it to fit above his head; these are fallbacks.
-   Its head is a second drawing on top of the first, and nods: level, up 7 degrees, down
-   5, back to level, every 5 seconds, turning about the base of the neck. */
-.card-osprey { position: absolute; z-index: 0; right: -13%; bottom: 79cqw; width: 44%; transform: scaleX(-1); }
-.osprey-art { display: block; width: 100%; height: auto; }
-.osprey-nod { position: absolute; inset: 0; transform-origin: 50% 23.02%; }
-/* The perched bird is in layers over its body (the first sets the size, the rest lie on top);
-   as it lands, site.js turns it round and tilts its body, legs and head up together */
-.osprey-perch, .osprey-fish, .osprey-front, .osprey-holes, .osprey-head-turn { position: absolute; inset: 0; }
-.osprey-head-turn { display: block; }
-.osprey-back, .osprey-front, .osprey-head-turn { transform-origin: 55.1% 78.6%; }   /* where the talons grip */
-.osprey-fish, .osprey-holes { transform-origin: 52.9% 87.3%; will-change: transform; }   /* the middle of the fish */
-@media (prefers-reduced-motion: no-preference) {
-  .osprey-nod { animation: osprey-nod 5s ease-in-out infinite; }
-}
-@keyframes osprey-nod {
-  0%, 18%, 100% { transform: rotate(0deg); }
-  32%, 50%      { transform: rotate(-7deg); }
-  66%, 82%      { transform: rotate(5deg); }
-}
-/* Each time Leadership comes up, the osprey dives for the fish (site.js runs it): the
-   branch starts empty, the bird glides off and dives behind him, splashes, and flies
-   back to the branch with the fish. While it's away only the branch shows; the flying
-   bird (.card-dive) shows one pose at a time, marked .on by site.js. */
-.card-osprey.empty .perch-fish,
-.card-osprey.away :is(.osprey-back, .osprey-front, .osprey-head-turn) { visibility: hidden; }
-.card-dive, .card-splash { position: absolute; z-index: 0; left: 0; top: 0; width: 30%; pointer-events: none; will-change: transform; transition: opacity 0.6s ease; }
-.card-dive { aspect-ratio: 136 / 126; }
-.card-splash { transform-origin: 50% 85%; }
-.card-dive svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.card-dive .fly-glide, .card-dive .fly-dive { transform: scaleX(-1); }
-.card-dive .fly-carry { transform-origin: 50% 57%; }   /* the middle of its body, where it turns round before landing (the same line the gliding pose is mirrored on, so it lands exactly where it took off) */
-.card-dive svg, .card-splash:not(.on) { visibility: hidden; }
-.card-dive svg.on { visibility: visible; }   /* site.js marks the pose on show */
-.card-splash svg { display: block; width: 100%; height: auto; overflow: visible; }
-.scenes:not([data-scene="1"]) :is(.card-dive, .card-splash) { opacity: 0; }
-
-/* Far-off cattails in the top-left corner, behind the osprey, small as if across the water.
-   Two thin dark rings spread from the stems and fade, half a cycle apart. */
-.card-cattails { position: absolute; z-index: 0; left: 4%; top: 30%; width: 20%; transform: translateY(-90.6%); pointer-events: none; opacity: 0; transition: opacity 0.6s ease; }
-[data-scene="1"] .card-cattails { opacity: 1; }
-.card-cattails svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cattails-art { position: relative; z-index: 1; }   /* each ring's back half behind the plant, its front half in front */
-.cattail-stalk, .cattail-front { position: absolute; inset: 0; z-index: 1; }
-/* Each cattail sways from where its stem meets the water; the leaves stay still */
-.cattail-stalk { will-change: transform; }
-.cattail-stalk.s1 { transform-origin: 40% 90.6%; }
-.cattail-stalk.s2 { transform-origin: 50% 90.6%; }
-.cattail-stalk.s3 { transform-origin: 60% 90.6%; }
-.cattail-ripple { position: absolute; z-index: 0; left: 0; top: 90.6%; width: 100%; opacity: 0; transform: translateY(-50%) scale(0.45); will-change: transform, opacity; }
-@media (prefers-reduced-motion: no-preference) {
-  .cattail-ripple { animation: cattail-ripple 3.6s ease-out infinite; }
-  .cattail-ripple.r2 { animation-delay: -1.8s; }
-  .cattail-stalk { animation: cattail-sway 4.2s ease-in-out infinite alternate; }
-  .cattail-stalk.s2 { animation-duration: 5s; animation-delay: -1.6s; }
-  .cattail-stalk.s3 { animation-duration: 4.6s; animation-delay: -3.1s; }
-}
-.cattail-ripple.front { z-index: 2; }
-@keyframes cattail-sway {
-  from { transform: rotate(-3deg); }
-  to   { transform: rotate(3deg); }
-}
-@keyframes cattail-ripple {
-  0%   { transform: translateY(-50%) scale(0.45); opacity: 0; }
-  15%  { opacity: 1; }
-  100% { transform: translateY(-50%) scale(1.05); opacity: 0; }
-}
-
-/* The jelly swims through the back of scene 3. Each trip it enters from the left or
-   right edge about a quarter of the way up and pulses upward at about 40 degrees across
-   the photo; site.js picks the side, the exact start height and the path (--dx, --dy,
-   --tilt). Each of the eight pulses surges and then glides. */
-.card-jelly {
-  --dx: 0px; --dy: 0px; --tilt: 0deg;
-  position: absolute; z-index: 0; left: -22%; top: 70%; width: 22%;
-  transform: rotate(var(--tilt));
-}
-.card-jelly .mascot-mark { display: block; width: 100%; height: auto; transform-origin: 50% 30%; animation: jelly-squeeze 2.75s ease-in-out infinite; }
-@media (prefers-reduced-motion: no-preference) {
-  .card-jelly { animation: jelly-rise 22s cubic-bezier(.2,.7,.4,1) infinite; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card-jelly { left: 8%; top: 30%; }
-  .card-jelly .mascot-mark { animation: none; }
-}
-@keyframes jelly-rise {
-  0%    { transform: translate(0, 0) rotate(var(--tilt)); }
-  12.5% { transform: translate(calc(var(--dx) * 0.125), calc(var(--dy) * 0.125)) rotate(var(--tilt)); }
-  25%   { transform: translate(calc(var(--dx) * 0.25), calc(var(--dy) * 0.25)) rotate(var(--tilt)); }
-  37.5% { transform: translate(calc(var(--dx) * 0.375), calc(var(--dy) * 0.375)) rotate(var(--tilt)); }
-  50%   { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)) rotate(var(--tilt)); }
-  62.5% { transform: translate(calc(var(--dx) * 0.625), calc(var(--dy) * 0.625)) rotate(var(--tilt)); }
-  75%   { transform: translate(calc(var(--dx) * 0.75), calc(var(--dy) * 0.75)) rotate(var(--tilt)); }
-  87.5% { transform: translate(calc(var(--dx) * 0.875), calc(var(--dy) * 0.875)) rotate(var(--tilt)); }
-  100%  { transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)); }
-}
-@keyframes jelly-squeeze {
-  0%, 100% { transform: scale(1, 1); }
-  12%      { transform: scale(0.9, 1.08); }
-  45%      { transform: scale(1.04, 0.96); }
-}
-
-/* The jelly drawing (also used on the "page not found" page). Same colors in light and
-   dark mode; only the tentacles invert. */
-.mascot {
-  --jelly-line: #14303F;
-  --jelly-red: #D9442B;
-  --tentacle-color: #14303F;
-  --tentacle-wire: #FFFFFF;
-  color: var(--jelly-line);
-  overflow: visible;
-}
-@media (prefers-color-scheme: dark) {
-  .mascot { --tentacle-color: #E3ECEA; --tentacle-wire: #14303F; }
-}
-.mascot-fill { fill: var(--jelly-red); stroke: var(--jelly-line); stroke-width: 3; stroke-linejoin: round; }
-.board-holes, .mascot-pupil { fill: var(--jelly-line); }
-.mascot-eye { fill: #FFFFFF; stroke: var(--jelly-line); stroke-width: 2; }
-.mascot-mouth { fill: none; stroke: var(--jelly-line); stroke-width: 1.6; stroke-linecap: round; }
-.tentacle { fill: none; stroke: var(--tentacle-color); stroke-width: 2; stroke-linecap: round; }
-.tentacle-outline { fill: none; stroke: var(--tentacle-wire); stroke-width: 3.4; stroke-linecap: round; }
-.tentacle-wire-edge { fill: none; stroke: var(--tentacle-color); stroke-width: 3.4; stroke-linecap: round; }
-.tentacle-wire { fill: none; stroke: var(--tentacle-wire); stroke-width: 2; stroke-linecap: round; }
-/* On the card its tentacles sway together, and two also wiggle on their own, each at
-   its own pace: the free one second from the left (a) and the dark plugged wire (b) */
-.mascot-mark .jelly-tentacles, .mascot-mark .tentacle-a, .mascot-mark .tentacle-b { transform-box: fill-box; transform-origin: 50% 0%; }
-.mascot-mark .jelly-tentacles { animation: sway 6.4s ease-in-out infinite; }
-.mascot-mark .tentacle-a { animation: wiggle 6.3s ease-in-out infinite; }
-.mascot-mark .tentacle-b { animation: wiggle 12.9s ease-in-out -4.2s infinite reverse; }
-@keyframes sway {
-  0%, 100% { transform: skewX(0deg); }
-  25%      { transform: skewX(7deg); }
-  75%      { transform: skewX(-7deg); }
-}
-@keyframes wiggle {
-  0%, 100% { transform: rotate(0deg) skewX(0deg); }
-  30%      { transform: rotate(6deg) skewX(-6deg); }
-  70%      { transform: rotate(-5deg) skewX(8deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mascot-mark .jelly-tentacles, .mascot-mark .tentacle-a, .mascot-mark .tentacle-b { animation: none; }
-}
-
-/* Two fish and an AUV. The AUV and the lower fish swim behind him; the upper fish
-   swims in front. Where they sit when nothing moves: */
-.card-fish { position: absolute; display: block; z-index: 0; --rise: 0cqw; --tilt: 0deg; --lead: 0cqw; }
-.card-auv    { left: 4%; bottom: 66.5cqw; width: 90%; }   /* a fixed lane just above his head */
-.card-fish-2 { left: -2%; top: 34%; width: 44%; z-index: 2; }
-.card-fish-3 { left: 76%; top: 80%; width: 34%; }
-.fish-body, .auv-body { display: block; width: 100%; height: auto; overflow: visible; }
-/* Swimming: each starts just off the right edge and crosses to just past the left edge,
-   wiggling and wagging its tail as it goes. The nearer (bigger) fish moves a little
-   faster. --rise and --tilt are 0 for a level swim; site.js sets them when a fish swims
-   in at an angle. */
-@media (prefers-reduced-motion: no-preference) {
-  .card-fish { left: calc(100% + var(--lead)); animation: fish-cross linear infinite; }
-  /* The AUV starts and ends further out so its headlight beam slides in and out with it */
-  .card-auv { --lead: 16cqw; animation-duration: 16s; }
-  .card-fish-2 { animation-duration: 10.4s; }
-  .card-fish-3 { animation-duration: 13s; }
-  .fish-body { animation: fish-wiggle 0.9s ease-in-out infinite alternate; transform-origin: 40% 50%; }
-  .card-fish-2 .fish-body { animation-duration: 0.75s; }
-  .bb-fish-tail { transform-box: fill-box; transform-origin: 0% 50%; animation: fish-wag 0.45s ease-in-out infinite alternate; }
-}
-@keyframes fish-cross {
-  from { transform: translate(0, 0) rotate(var(--tilt)); }
-  to   { transform: translate(calc(-100cqw - 100% - var(--lead)), var(--rise)) rotate(var(--tilt)); }
-}
-@keyframes fish-wiggle { from { transform: rotate(-3deg) translateY(-3%); } to { transform: rotate(3deg) translateY(3%); } }
-@keyframes fish-wag { from { transform: scaleX(1) skewY(6deg); } to { transform: scaleX(0.8) skewY(-6deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .card-scope, .card-auv, .card-fish-2, .card-fish-3 { transition: none; }
-}
-
-/* Breadboard fish: same colors in light and dark mode, like the jelly */
-.bb-fish-fill { fill: #D9442B; stroke: #14303F; stroke-width: 3; stroke-linejoin: round; }
-.bb-fish-line { fill: #14303F; stroke: #14303F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }  /* solid fins */
-.bb-fish-divider { stroke: #14303F; stroke-width: 1.2; opacity: 0.45; }
-.bb-fish-ink { fill: #14303F; }
-.bb-fish-wire { fill: none; stroke: #14303F; stroke-width: 1.9; stroke-linecap: round; }
-.bb-fish-eye { fill: #FFFFFF; stroke: #14303F; stroke-width: 2.5; }
-.bb-fish-mouth { fill: none; stroke: #14303F; stroke-width: 2; stroke-linecap: round; }
-/* In dark mode the AUV's nose becomes a headlight, lighting the water ahead of it */
-.auv-beam { display: none; }
-@media (prefers-color-scheme: dark) {
-  .auv-beam { display: inline; }
-  .auv-nose { fill: #FFF3C4; }
-}
+.page-head { padding: clamp(2.5rem, 5vw, 4rem) var(--pad) clamp(1.75rem, 3vw, 2.25rem); }
+.page-head-sea { padding-bottom: clamp(2.25rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); background: var(--mid); }
+.lede { margin-top: 1rem; max-width: 66ch; font-size: 1.1875rem; text-wrap: pretty; }
+.page-body { padding: 0 var(--pad) clamp(3rem, 6vw, 5rem); }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.875rem; }
+.page-head .buttons { margin-top: 1.625rem; }
+.button { display: inline-block; padding: 0.6875rem 1.25rem; border: 2px solid var(--button); background: var(--button); color: var(--button-ink); font-size: 1.0625rem; font-weight: 600; line-height: 1.5; text-decoration: none; }
+.button:hover { border-color: var(--ink); background: var(--ink); color: var(--page); }
+.button-line { background: none; color: var(--mark); }
+.button-line:hover { background: none; color: var(--ink); }
 
 /* ------------------------------------------------------------
-   7. Sheets
-   Every page but the home page is a sheet of paper floating in the bay. The paper scrolls
-   inside its own edges, so the bay stays put. A breadboard power rail runs down its left
-   margin: its + and - stay at the top with the header, and its holes are part of the
-   paper, so they scroll with the words. The paper keeps its own colors in light and dark mode. In print the sheet's
-   wrappers do nothing at all.
+   7. Résumé
    ------------------------------------------------------------ */
-.sheet, .sheet-paper, .sheet-body { display: contents; }
-.sheet-head { display: none; }
-@media screen {
-  .sheet {
-    --paper: #FEFDFA; --ink: #14303F; --muted: #4E6169; --link: #B83B25; --rule: #C3CBCF; --tide: #EEEEEA; --shell: #D9442B;
-    display: block; position: relative; z-index: 3;
-    width: min(100vw - 2 * var(--gutter), 54rem); height: var(--sheet-h); margin: 0 auto; overflow-y: auto;
-    background: var(--paper); color: var(--ink);
-    border: 4px solid #14303F; border-radius: 0.5rem; outline: none;
-    scrollbar-width: none;   /* still scrolls; the bar is just hidden */
-  }
-  .sheet::-webkit-scrollbar { display: none; }
-  .sheet-paper { display: flex; flex-direction: column; position: relative; min-height: 100%; padding-left: 4rem; }
-  .sheet-paper::before {
-    content: ""; position: absolute; left: 1.05rem; top: 0; bottom: 0; width: 1.45rem;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 24'%3E%3Cpath d='M1 0V24' stroke='%23D9442B' stroke-width='0.9'/%3E%3Cpath d='M13 0V24' stroke='%232F6FB5' stroke-width='0.9'/%3E%3Cg fill='%2314303F'%3E%3Ccircle cx='5' cy='2' r='1.1'/%3E%3Ccircle cx='9' cy='2' r='1.1'/%3E%3Ccircle cx='5' cy='6' r='1.1'/%3E%3Ccircle cx='9' cy='6' r='1.1'/%3E%3Ccircle cx='5' cy='10' r='1.1'/%3E%3Ccircle cx='9' cy='10' r='1.1'/%3E%3Ccircle cx='5' cy='14' r='1.1'/%3E%3Ccircle cx='9' cy='14' r='1.1'/%3E%3Ccircle cx='5' cy='18' r='1.1'/%3E%3Ccircle cx='9' cy='18' r='1.1'/%3E%3C/g%3E%3C/svg%3E") top center / 1.45rem auto repeat-y;
-  }
-
-  /* The strip across the top stays put while the paper scrolls: a Home button, the bay's
-     name and the kind of page */
-  .sheet-head {
-    flex: none; position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 1rem;
-    padding: 0.8rem 1.75rem 0.55rem 0; border-bottom: 3px solid #14303F; background: var(--paper);
-    font-family: var(--display); font-weight: 700;
-  }
-  /* The rail's + and -, on a patch of paper covering the rail beside the header, so the
-     holes slide out from under it as the paper scrolls */
-  .sheet-head::before {
-    content: ""; position: absolute; top: 0; bottom: -3px; left: -4rem; width: 4rem;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 0 20 8'%3E%3Cpath d='M-2 4H4M1 1V7' stroke='%23D9442B' stroke-width='1.6'/%3E%3Cpath d='M10 4H16' stroke='%232F6FB5' stroke-width='1.6'/%3E%3C/svg%3E") 0.74rem center / 2.07rem 0.83rem no-repeat, var(--paper);
-  }
-  .sheet-org { font-size: var(--step-1); line-height: 1.1; }
-  .sheet-kind { margin-left: auto; font-family: var(--body); font-weight: 600; font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; }
-  /* Home is a square-cornered key */
-  .sheet-back {
-    flex: none; display: inline-flex; align-items: center; padding: 0.25rem 0.7rem;
-    background: #FFFFFF; color: #14303F; text-decoration: none;
-    border: 3px solid #14303F; border-radius: 0.3rem; box-shadow: 0 3px 0 #14303F;
-    font-family: var(--display); font-weight: 600; font-size: 0.95rem; line-height: 1.2;
-  }
-  .sheet-back:hover { background: #D9442B; color: #FFFFFF; }
-  .sheet-back:focus-visible { outline: 3px solid #2F6FB5; outline-offset: 3px; }
-  /* On a single post or project, a second key beside Home leads back to the full list */
-  .sheet-head .sheet-up { margin-left: -0.4rem; }
-
-  .sheet-body { display: block; flex: 1; min-width: 0; padding: 0 1.75rem 3rem 0; }
-  /* A soft fade at the paper's bottom edge, so there's a hint of more below. The extra
-     padding above means it never covers the last line once you reach the end. */
-  .sheet-body::after {
-    content: ""; display: block; position: sticky; bottom: 0; z-index: 1; height: 2.5rem; margin: 0 -1.75rem -3rem 0;
-    background: linear-gradient(transparent, var(--paper)); pointer-events: none;
-  }
-  .sheet-body .wrap { max-width: none; width: auto; margin: 0; padding: 0; }
-  .sheet-body h1 { margin-top: 0; font-size: var(--step-3); color: var(--ink); }
-  .sheet-body > *:first-child { margin-top: 0; padding-top: 0; }
-
-  /* Plain paper with ordinary reading spacing. The words are set in the device's own
-     font (San Francisco on iPhones and Macs); headings and titles stay in Fraunces. */
-  .sheet:not(.sheet-album) .sheet-body {
-    --sheet-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    padding-top: 1.5rem; font-family: var(--sheet-font); font-size: 1rem; line-height: 1.55;
-  }
-  .sheet:not(.sheet-album) .sheet-body :not(h1, h2, h3, h1 *, h2 *, h3 *, .p-title, .post-list a, .episode-title, code, pre, pre *, kbd, samp) { font-family: var(--sheet-font); }
-  .sheet:not(.sheet-album) .sheet-body .prose { line-height: 1.6; }
-  .sheet:not(.sheet-album) .sheet-body .lede { font-size: 1.125rem; }
-  .sheet:not(.sheet-album) .sheet-body h1 { font-size: 2.5rem; }
-  .sheet:not(.sheet-album) .sheet-body h2 { font-size: 1.375rem; }
-  .sheet:not(.sheet-album) .sheet-body h3, .sheet:not(.sheet-album) .sheet-body .p-title, .sheet:not(.sheet-album) .sheet-body .post-list a { font-size: 1.125rem; }
-}
+.resume > section { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.6fr); gap: 1.5rem 4rem; align-items: start; padding: 3rem var(--pad); }
+.resume > section + section { border-top: 1px solid var(--line); }
+.resume > section:last-child { padding-bottom: 4.5rem; }
+.timeline li + li { margin-top: 2.5rem; }
+.timeline > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: baseline; }
+.timeline li li { margin-top: 0; }
+.when { grid-column: 2; grid-row: 1; color: var(--muted); }
+.what { display: contents; }
+.what h3 { grid-column: 1; grid-row: 1; font-size: 1.375rem; line-height: 1.3; }
+.what > *:not(h3) { grid-column: 1 / -1; max-width: 78ch; }
+.where { margin-bottom: 0.75rem; }
+.what ul { display: grid; gap: 0.375rem; padding-left: 1.25rem; list-style: disc; }
+.what li::marker { color: var(--contour); }
+.skills > div + div { margin-top: 1.125rem; }
+.skills dt { font-weight: 700; }
+.skills dd { max-width: 78ch; }
+.certs dt { font-size: 1.1875rem; }
+.certs > div + div { margin-top: 1.75rem; }
+.cert-issuer { display: block; margin-bottom: 0.375rem; font-size: 1.0625rem; font-weight: 400; }
+.pubs p { max-width: 78ch; }
+.pub-note { margin-top: 0.75rem; color: var(--muted); }
 
 /* ------------------------------------------------------------
-   8. Words on a page
+   8. Photography
+   Each photo grows in proportion to its width over height (--r), so a row's photos are all the
+   same height, fill the row and are never cropped. --row is about how tall a row is.
    ------------------------------------------------------------ */
-.prose-page { padding-top: clamp(1.5rem, 5vw, 3rem); }
-.page-head { margin-bottom: 2.25rem; }
-.page-head h1 { font-size: var(--step-3); margin: 0; }
-.crumb { margin: 0 0 0.5rem; font-family: var(--display); font-size: var(--step--1); }
-.crumb a { color: var(--muted); }
-.meta { margin: 0.75rem 0 0; color: var(--muted); font-size: var(--step--1); }
+.gallery { --row: 17.5rem; display: flex; flex-wrap: wrap; gap: 1.75rem 1.25rem; }
+/* three photos in one row; on tablets and phones, two side by side and then the wide one */
+.gallery-home { --row: calc((100vw - 2 * var(--pad)) / 4.6); gap: 0.75rem; }
+.shot { flex: calc(var(--r) * 10) 1 calc(var(--r) * var(--row)); min-width: 0; scroll-margin-top: 1rem; }
+.shot a { display: block; }
+.shot img { width: 100%; background: var(--mid); }
+.shot figcaption { padding-top: 0.5rem; font-size: 0.9375rem; line-height: 1.45; }
+.shot figcaption strong { font-weight: 600; }
+.shot figcaption span { display: block; color: var(--muted); }
 
-.prose { line-height: 1.75; }
-.prose > * + * { margin-top: 1.1em; }
-.prose p, .prose ul, .prose ol, .prose blockquote, .prose pre { margin-block-end: 0; margin-block-start: 1.1em; }
+/* The viewer: the chosen photo, full size. --w and --r are its size and shape, set by site.js */
+.viewer { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: none; color: #FFFFFF; }
+.viewer[open] { display: grid; place-items: center; align-content: center; gap: 0.75rem; }
+.viewer::backdrop { background: rgb(11 22 31 / 0.94); }
+.viewer-img { width: min(94vw, var(--w, 2000px), 82vh * (var(--r, 1.5))); height: auto; max-width: none; aspect-ratio: var(--r, 1.5); }
+.viewer-caption { padding-inline: 1rem; text-align: center; }
+.viewer form { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: 1rem; margin: 0; }
+.viewer-close { min-height: 2.75rem; padding: 0.5rem 1.125rem; border: 2px solid #FFFFFF; background: rgb(11 22 31 / 0.7); color: #FFFFFF; font: 600 1rem/1.5 var(--sans); cursor: pointer; }
+.viewer-close:hover { background: #FFFFFF; color: #1C2B36; }
+.viewer :focus-visible { outline-color: #F29AC4; }
+
+/* ------------------------------------------------------------
+   9. Posts
+   ------------------------------------------------------------ */
+.post-list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.375rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.split .post-list li:first-child { padding-top: 0.25rem; border-top: 0; }
+.post-list time, .post-status { color: var(--muted); }
+.post-what :is(h2, h3) { margin-bottom: 0.375rem; font-size: 1.3125rem; line-height: 1.3; }
+.post-what a { color: var(--ink); text-decoration-color: var(--mark); text-decoration-thickness: 2px; }
+.post-what a:hover { color: var(--mark); }
+.post-what p { max-width: 62ch; text-wrap: pretty; }
+.post-pic { grid-column: 1 / -1; width: 100%; margin-top: 0.75rem; }
+.posts-page { max-width: calc(60rem + 2 * var(--pad)); }
+
+.up { margin-bottom: 1rem; }
+.meta { margin-top: 0.875rem; color: var(--muted); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin-top: 1.5rem; }
+.facts dt { color: var(--muted); font-size: 0.9375rem; }
+.facts dd { font-weight: 600; }
+.lead-photo { margin-bottom: 2.25rem; }
+.lead-photo img { width: 100%; }
+.prose { max-width: 42rem; }
+.prose > * + * { margin-top: 1.125rem; }
+.prose h2 { margin-top: 2.75rem; font-size: 1.625rem; }
+.prose h3 { margin-top: 2rem; font-size: 1.25rem; }
 .prose > :first-child { margin-top: 0; }
-.prose h2 { font-size: var(--step-2); margin-top: 2.25em; margin-bottom: 0; }
-.prose h3 { font-size: var(--step-1); margin-top: 1.75em; margin-bottom: 0; }
-.prose li + li { margin-top: 0.35em; }
-.prose blockquote {
-  margin-inline: 0; padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 3px solid var(--shell); color: var(--muted); font-style: italic;
-}
-.prose code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em;
-  background: var(--tide); padding: 0.1em 0.35em; border-radius: 0.3em;
-}
-.prose pre {
-  background: var(--tide); padding: 1rem 1.25rem; border-radius: 0.75rem;
-  overflow-x: auto; line-height: 1.5;
-}
-.prose pre code { background: none; padding: 0; font-size: 0.85em; }
-.prose img { border-radius: 0.75rem; }
-.prose .drawing { margin-inline: 0; margin-block-start: 1.6em; }   /* an inline SVG drawing in a post, full width */
-.prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2.5em; }
-
-/* Lists of projects and posts */
-.project-list, .post-list { list-style: none; margin: 0; padding: 0; }
-.project-row {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr auto;
-  gap: 0.25rem 1rem;
-  align-items: baseline;
-  padding-block: 1.1rem;
-  border-bottom: 1px solid var(--rule);
-  color: inherit; text-decoration: none;
-}
-.p-year { font-family: var(--display); font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
-.p-body { display: flex; flex-direction: column; gap: 0.2rem; }
-.p-title {
-  font-family: var(--display); font-weight: 700; font-size: var(--step-1);
-  font-variation-settings: "SOFT" 50; line-height: 1.2;
-}
-.project-row:hover .p-title { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-.p-summary { color: var(--muted); line-height: 1.55; }
-.p-status {
-  font-family: var(--display); font-size: var(--step--1); font-weight: 500; white-space: nowrap;
-  border: 1px solid var(--rule); border-radius: 999px; padding: 0.1rem 0.6rem;
-}
-.post-list li {
-  display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.25rem 1rem; align-items: baseline;
-  padding-block: 0.85rem; border-bottom: 1px solid var(--rule);
-}
-.post-list time { font-family: var(--display); font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
-.post-list a { font-family: var(--display); font-weight: 600; font-size: var(--step-1); font-variation-settings: "SOFT" 50; color: var(--ink); text-decoration: none; line-height: 1.25; }
-.post-list a:hover { color: var(--link); text-decoration: underline; }
-.post-line .p-status { margin-left: 0.4rem; vertical-align: 0.15em; }
-.feed-note { color: var(--muted); font-size: var(--step--1); margin-top: 1.5rem; }
-@media (max-width: 34rem) {
-  .project-row, .post-list li { grid-template-columns: 1fr; }
-  .p-year { order: -1; }
-  .p-status { justify-self: start; margin-top: 0.4rem; }
-}
-
-/* A project page: its facts and main picture */
-.facts {
-  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem;
-  margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule);
-}
-.facts dt { font-family: var(--display); font-size: var(--step--1); color: var(--muted); }
-.facts dd { margin: 0; font-family: var(--display); font-weight: 600; }
-.hero-figure { margin: 0 0 2rem; }
-.hero-figure img { border-radius: 0.75rem; display: block; }
-
-/* A post: older and newer links, and a card linking to a podcast episode */
-.post-nav {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-  margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule);
-}
-.post-nav a { font-family: var(--display); font-weight: 600; color: var(--ink); text-decoration: none; }
-.post-nav a span { display: block; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+.prose :is(ul, ol) { padding-left: 1.25rem; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-top: 0.5rem; }
+.prose li::marker { color: var(--contour); }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--line); color: var(--muted); }
+.prose code { padding: 0.1em 0.3em; background: var(--mid); font-size: 0.9em; }
+.prose pre { padding: 1rem; overflow-x: auto; background: var(--mid); line-height: 1.5; }
+.prose pre code { padding: 0; background: none; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose :is(th, td) { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.drawing { margin-block: 2rem; }
+.episode-card { display: flex; align-items: center; gap: 1rem; padding: 1rem; border: 1px solid var(--line); background: var(--mid); color: var(--ink); text-decoration: none; }
+.episode-card:hover { border-color: var(--mark); }
+.episode-card img { flex: none; width: 4.5rem; height: 4.5rem; }
+.episode-text { display: grid; gap: 0.125rem; }
+.episode-title { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.episode-note { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 42rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.post-nav a { color: var(--ink); font-weight: 600; text-decoration-color: var(--mark); }
+.post-nav span { display: block; color: var(--muted); font-size: 0.9375rem; font-weight: 400; }
 .post-nav .next { grid-column: 2; text-align: right; }
 
-.episode-card {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 0.75rem; border: 1px solid var(--rule); border-radius: 0.75rem;
-  color: inherit; text-decoration: none; max-width: 32rem;
-}
-.episode-card img { width: 72px; height: 72px; border-radius: 0.5rem; flex: none; }
-.episode-card:hover { border-color: var(--shell); }
-.episode-card:hover .episode-title { color: var(--link); }
-.episode-text { display: flex; flex-direction: column; gap: 0.15rem; }
-.episode-title { font-family: var(--display); font-weight: 700; font-size: var(--step-1); font-variation-settings: "SOFT" 50; line-height: 1.2; }
-.episode-note { color: var(--muted); font-size: var(--step--1); line-height: 1.5; }
-
 /* ------------------------------------------------------------
-   9. Resume
+   10. Smaller screens
    ------------------------------------------------------------ */
-.resume-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin: 1.5rem 0 0; }
-.resume section { margin-top: 2.75rem; }
-.resume h2 {
-  font-size: var(--step-2); margin: 0 0 0.25rem;
-  border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem;
+/* Tablets and narrow windows: the chart goes under the words */
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-words { padding-right: var(--pad); }
+  .hero-words h1 { font-size: clamp(2.125rem, 1.5rem + 3vw, 3.25rem); }
+  .hero-chart { min-height: 0; height: clamp(20rem, 62vw, 32rem); }
+  .areas, .trio { gap: 2.25rem; }
+  .gallery { --row: 12rem; }
+  .gallery-home { --row: calc((100vw - 2 * var(--pad)) / 2.5); }
+  .gallery-home .shot:nth-child(2) { order: 1; flex-basis: 100%; }
 }
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline > li {
-  display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1.5rem;
-  padding-block: 1.25rem; border-bottom: 1px solid var(--rule);
+@media (max-width: 48rem) {
+  .areas, .trio { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .split, .resume > section { grid-template-columns: minmax(0, 1fr); }
+  .split-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
+  .split-head h2 + p { margin-top: 0; }
+  .resume > section { gap: 1.25rem; }
 }
-.when { margin: 0; font-family: var(--display); font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.2rem; }
-.what h3 { font-size: var(--step-1); margin: 0; }
-.where { margin: 0.2rem 0 0; color: var(--muted); }
-.what ul { margin: 0.75rem 0 0; padding-left: 1.1rem; list-style: disc; }
-.what li + li { margin-top: 0.35rem; }
-/* On screen, the section headings sit on a row of breadboard holes, and the bullets are
-   square holes */
-@media screen {
-  .resume h2 { border-bottom: 0; padding-bottom: 0.85rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 4'%3E%3Cg fill='%2314303F'%3E%3Ccircle cx='4' cy='2' r='1.1'/%3E%3Ccircle cx='8' cy='2' r='1.1'/%3E%3Ccircle cx='12' cy='2' r='1.1'/%3E%3Ccircle cx='16' cy='2' r='1.1'/%3E%3Ccircle cx='20' cy='2' r='1.1'/%3E%3C/g%3E%3C/svg%3E") left bottom / 1.86rem 0.31rem round no-repeat; }
-  .what ul { list-style: none; padding-left: 1.2rem; }
-  .what li { position: relative; }
-  .what li::before { content: ""; position: absolute; left: -1.05rem; top: 0.55em; width: 0.42rem; height: 0.42rem; border-radius: 0.09rem; background: currentColor; }
+/* Phones */
+@media (max-width: 40rem) {
+  h2 { font-size: 1.625rem; }
+  .site-head { padding-block: 0.625rem 0; }
+  .site-name { padding-block: 0.375rem 0; }
+  .site-nav { width: 100%; justify-content: space-between; max-width: 24rem; gap: 0.75rem; }
+  .hero-words { gap: 1.25rem; padding-block: 2.25rem; }
+  .hero-words p { font-size: 1.0625rem; }
+  .band { padding-block: 3rem; }
+  .home-photos { padding-top: 0; }
+  .areas { padding-block: 2.5rem; }
+  .trio { padding-bottom: 3rem; }
+  .lede { font-size: 1.0625rem; }
+  .jobs li { grid-template-columns: minmax(0, 1fr); }
+  .job-when { font-size: 0.9375rem; }
+  /* the lettering on the chart, larger so it still reads */
+  .bay-name { font-size: 31px; letter-spacing: 3px; transform: translate(-46px, 4px); }
+  .canyon-name { font-size: 27px; letter-spacing: 0; }
+  .place { font-size: 22px; }
+  .place + .place { transform: translateY(4px); }
+  /* dates and statuses go above a title instead of beside it */
+  .post-list li { grid-template-columns: auto 1fr; gap: 0.25rem 1rem; padding-block: 1.25rem; }
+  .post-list time, .post-status { grid-row: 1; font-size: 0.9375rem; }
+  .post-status { justify-self: end; }
+  .post-what { grid-column: 1 / -1; }
+  .timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .when { grid-column: 1; grid-row: auto; font-size: 0.9375rem; }
+  .what h3 { grid-row: auto; font-size: 1.25rem; }
+  .resume > section { padding-block: 2.25rem; }
+  .gallery { gap: 1.5rem 0.75rem; }
+  .gallery-home { gap: 0.5rem; }
+  .site-foot { padding-top: 2.25rem; }
 }
-.what p:not(.where) { margin: 0.5rem 0 0; }
-.skills { margin: 0; }
-.skills div {
-  display: grid; grid-template-columns: 9rem 1fr; gap: 0.25rem 1.5rem;
-  padding-block: 0.85rem; border-bottom: 1px solid var(--rule);
-}
-.skills dt { font-family: var(--display); font-weight: 600; }
-.skills dd { margin: 0; }
-.certs dt { white-space: nowrap; }
-.cert-issuer { display: block; white-space: normal; font-weight: 400; font-size: var(--step--1); color: var(--muted); line-height: 1.4; margin-top: 0.2rem; }
-.pubs { list-style: none; margin: 1rem 0 0; padding: 0; }
-.pubs li + li { margin-top: 1.25rem; }
-.pub-cite { margin: 0; }
-.pub-cite strong { font-weight: 600; color: var(--ink); }
-.pub-note { margin: 0.4rem 0 0; color: var(--muted); font-size: var(--step--1); }
-@media (max-width: 34rem) {
-  .timeline > li, .skills div { grid-template-columns: 1fr; }
-}
-
-/* ------------------------------------------------------------
-   10. Photography
-   The page isn't on paper: the words sit in the water, and each photo is an instant
-   film print with its caption in the thick bottom strip. Prints are all the same height
-   (half the paper's), unless a very wide photo has to shrink to fit, and always show the
-   whole photo, uncropped. Selecting one opens it full size in the viewer (site.js).
-   ------------------------------------------------------------ */
-.gallery { list-style: none; margin: 0; padding: 0; }
-.shot { scroll-margin-block: 6rem; }
-.shot figure { margin: 0; }
-.shot-link { display: block; overflow: hidden; background: var(--tide); }
-.shot-link img { display: block; width: 100%; height: auto; }
-.shot-title { font-family: var(--display); font-weight: 700; font-size: var(--step-1); font-variation-settings: "SOFT" 50; }
-.shot-note { color: var(--muted); font-size: var(--step--1); }
-/* A photo reached by its own link (photography/#burrowing-owl) gets a short glowing ring */
-.shot:target .shot-link { animation: shot-focus 2.2s ease-out 0.4s both; }
-@keyframes shot-focus {
-  0%   { box-shadow: 0 0 0 0 var(--shell); }
-  20%  { box-shadow: 0 0 0 5px var(--shell); }
-  100% { box-shadow: 0 0 0 0 transparent; }
-}
-
-@media screen {
-  .sheet-album {
-    --ink: #14303F; --muted: #2F4F5D; --print-h: calc(var(--sheet-h) * 0.5); --print-max: calc(min(100vw - 2 * var(--gutter), 64rem) - 3.1rem - 14px);
-    width: min(100vw - 2 * var(--gutter), 64rem); overflow-x: hidden; background: none; border: 0; border-radius: 0;
-    /* Prints fade into the water at the top and bottom instead of stopping at a hard edge */
-    -webkit-mask-image: linear-gradient(transparent, #000 0.6rem, #000 calc(100% - 1.75rem), transparent);
-    mask-image: linear-gradient(transparent, #000 0.6rem, #000 calc(100% - 1.75rem), transparent);
-  }
-  .sheet-album .sheet-paper { padding: 0 0.75rem; }
-  .sheet-album .sheet-paper::before, .sheet-album .sheet-head::before, .sheet-album .sheet-org, .sheet-album .sheet-kind, .sheet-album .sheet-body::after { display: none; }
-  .sheet-album .sheet-head { align-self: flex-start; padding: 0.65rem 0 0; border: 0; background: none; }
-  .sheet-album .sheet-body { margin-top: -2.5rem; padding: 0 0 2.5rem; }
-  .sheet-album .page-head { margin-bottom: 1.25rem; text-align: center; }
-  .sheet-album .page-head h1 { margin-bottom: 0.25rem; }
-  .sheet-album .page-head .lede { margin: 0 auto; font-size: var(--step-0); }
-
-  .gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 1.75rem; }
-  .shot { flex: none; transform: rotate(-1deg); transition: transform 0.2s ease; }
-  .shot:nth-child(even) { transform: rotate(1.1deg); }
-  .shot:nth-child(3n) { transform: rotate(-0.5deg); }
-  .shot:hover, .shot:focus-within { transform: none; }
-  .shot figure {
-    width: min-content; padding: 0.8rem 0.8rem 0; background: #FDFBF4;
-    border: 4px solid #14303F; border-radius: 0.45rem; box-shadow: 0 4px 0 #14303F;
-  }
-  .shot-link { border: 3px solid #14303F; border-radius: 0.15rem; }
-  .shot-link img { width: min(var(--print-h) * (var(--r)), var(--print-max)); max-width: none; }
-  .shot figcaption {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem;
-    min-height: 4.75rem; margin: 0; padding: 0.55rem 0.25rem 0.75rem; text-align: center; color: #14303F;
-  }
-  .shot-title { line-height: 1.2; }
-  .shot-note { color: #4E6169; line-height: 1.3; }
-}
-@media (prefers-color-scheme: dark) {
-  .sheet-album { --ink: #E3ECEA; --muted: #C9DADE; }
-}
-
-/* The viewer: the chosen photo, full size, over a dark backdrop. --w and --r are the
-   large photo's width and shape (set by site.js), so the frame is the right size from
-   the start, while the large copy is still arriving. */
-.viewer {
-  border: 0; padding: 0; background: transparent; color: #E9EFEE;
-  max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh;
-}
-.viewer[open] { display: grid; place-items: center; align-content: center; gap: 0.75rem; }
-.viewer::backdrop { background: rgb(8 20 26 / 0.92); }
-.viewer-img { width: min(94vw, var(--w, 2000px), 2000px, 84vh * (var(--r, 1.5))); max-width: none; height: auto; aspect-ratio: var(--r, 1.5); border-radius: 0.5rem; }
-.viewer-caption { margin: 0; font-family: var(--display); font-size: var(--step-0); padding-inline: 1rem; text-align: center; }
-.viewer form { position: fixed; top: 1rem; right: 1rem; margin: 0; }
-.viewer-close {
-  font-family: var(--display); font-weight: 600; font-size: var(--step-0);
-  background: #E9EFEE; color: #14303F; border: 0; border-radius: 999px; padding: 0.5rem 1rem; cursor: pointer;
-}
-.viewer[open] .viewer-img { animation: viewer-in 0.25s ease-out; }
-@keyframes viewer-in { from { opacity: 0; transform: scale(0.97); } }
-@media (prefers-reduced-motion: reduce) {
-  .shot { transition: none; }
-  .viewer[open] .viewer-img { animation: none; }
-  .shot:target .shot-link { animation: none; outline: 3px solid var(--shell); outline-offset: 3px; }
+/* Very narrow phones */
+@media (max-width: 21.5rem) {
+  .site-nav { gap: 0.5rem; }
+  .site-nav a { font-size: 0.9375rem; }
 }
 
 /* ------------------------------------------------------------
-   11. Page not found
-   ------------------------------------------------------------ */
-.not-found { padding-top: clamp(3rem, 10vw, 6rem); }
-.mascot-lost { width: 5.5rem; height: auto; transform: rotate(-12deg); margin-bottom: 1rem; }
-.not-found h1 { font-size: var(--step-3); margin: 0; }
-.not-found .lede + p { margin-top: 1.75rem; }
-
-/* ------------------------------------------------------------
-   12. Phones, upright (up to 40rem wide)
-   The same bay, card, paper and page changes as computers, but all water: no sky, pier,
-   wave or footer. The boater ID stands upright and fills the screen, laid out like a
-   printed ID card, with the photo upright at the left (below).
-   ------------------------------------------------------------ */
-@media screen and (max-width: 40rem) {
-  .card-cattails { width: 32%; }   /* the photo is narrower, so the cattails take more of it */
-  html { min-height: 100svh; }   /* the water still fills the screen when the page itself can't scroll */
-  body {
-    --sheet-h: calc(100svh - 1.5rem);
-    background: linear-gradient(to bottom, var(--sea-top), var(--sea-bottom)) no-repeat, var(--sea-bottom);
-  }
-  body.home { position: fixed; inset: 0; overflow: hidden; }
-  .home-dock, .home-water, .site-footer { display: none; }
-  main { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-  .page-moving main { clip-path: none; }
-
-  /* The photo stands upright at the left, with the name, card number, Resume, Hobbies and
-     the three skills (stacked, the chosen one boxed in red) beside it; the summary runs the
-     full width right under it. The spare height is shared between the photo (which grows
-     taller) and the two even gaps around the posts, above the signature. */
-  .portrait {
-    --card-w: min(100vw - 2 * var(--gutter), (100svh - 1.5rem) / 2.02); --u: calc(var(--card-w) / 26);
-    --pad-t: calc(var(--u) * 0.8); --pad-x: calc(var(--u) * 1.15); --photo: calc(var(--u) * 13.6);
-    aspect-ratio: auto; height: calc(100svh - 1.5rem); padding: var(--pad-t) var(--pad-x) calc(var(--u) * 0.8);
-    grid-template-columns: var(--photo) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto auto auto auto minmax(0, 0.64fr) auto minmax(0, 2fr) auto;
-    grid-template-areas: "head head" "photo label" "photo name" "photo no" "photo resume" "photo hobbies" "photo nav" "photo ." "summary summary" "posts posts" "sig sig";
-    column-gap: calc(var(--u) * 1);
-  }
-  .dive-org { font-size: calc(var(--u) * 2.05); }
-  .dive-kind { font-size: calc(var(--u) * 0.92); letter-spacing: 0.1em; }
-  .portrait-card { aspect-ratio: auto; height: auto; align-self: stretch; min-height: calc(var(--photo) * 1.12); }
-  .dive-label, .dive-fields dt { font-size: calc(var(--u) * 0.68); }
-  .dive-info > .dive-label { align-self: start; }
-  .dive-no { justify-self: start; align-self: start; margin-top: calc(var(--u) * 0.25); font-size: calc(var(--u) * 1); }
-  .dive-fields { display: contents; }
-  .dive-fields > div:nth-child(1) { grid-area: resume; }
-  .dive-fields > div:nth-child(2) { grid-area: hobbies; }
-  .dive-fields > .dive-posts { grid-area: posts; }
-  .dive-sig { align-self: end; }
-  .dive-name { font-size: calc(var(--u) * 2.15); }
-  .scene-nav { grid-template-columns: auto; justify-items: start; align-self: start; row-gap: calc(var(--u) * 0.3); margin-top: calc(var(--u) * 0.6); }
-  .skills-label { margin-bottom: 0; }
-  .scene-button { font-size: calc(var(--u) * 0.98); padding: calc(var(--u) * 0.2) calc(var(--u) * 0.4); margin-left: calc(var(--u) * -0.4 - 2px); border: 2px solid transparent; border-radius: calc(var(--u) * 0.3); }
-  .scene-button[aria-pressed="true"] { border-color: var(--card-pick); }
-  .dive-summary { margin-top: calc(var(--u) * 0.9); }
-  /* Posts starts a little under the summary (which is always as tall as the longest one, so
-     Posts never moves) and lists as many posts as fit above the signature (site.js hides the
-     rest), spread evenly down the space */
-  .dive-fields > .dive-posts { align-self: stretch; overflow: hidden; margin-top: calc(var(--u) * 0.9); padding-bottom: calc(var(--u) * 1.6); display: flex; flex-direction: column; }
-  .portrait:has(.dive-posts) { padding-bottom: calc(var(--u) * 1.7); }   /* the signature sits a little up from the bottom edge */
-  .dive-posts dd:nth-of-type(n+5) { display: flex; }
-  /* the titles share the space evenly, each in the middle of its own slice */
-  .dive-fields .dive-posts dd { flex: 1 1 0; display: flex; align-items: center; font-size: calc(var(--u) * 1.25); line-height: 1.25; }
-  .dive-posts dd[hidden] { display: none; }
-  .dive-summary p { font-size: calc(var(--u) * 1.02); line-height: 1.4; }
-  .dive-fields > div { margin-top: calc(var(--u) * 0.6); }
-  .dive-fields dd { font-size: calc(var(--u) * 0.95); }
-  .dive-email { font-size: calc(var(--u) * 0.95); }
-
-  /* The paper has no rail, and the words are inset the same on both sides */
-  .sheet-paper { padding-left: 0; }
-  .sheet-paper::before, .sheet-head::before, .sheet-org { display: none; }
-  .sheet-head { padding-right: 0.9rem; }
-  .sheet:not(.sheet-album) .sheet-head, .sheet:not(.sheet-album) .sheet-body { padding-left: 0.9rem; }
-  .sheet:not(.sheet-album) .sheet-body { padding-right: 0.9rem; }
-  .sheet-body::after { margin-inline: -0.9rem; }
-  .sheet-album .sheet-head { padding-top: 0.4rem; }
-  .sheet-album .sheet-body { margin-top: 0; }
-  /* Titles are small enough that "An interesting" fits on one line */
-  .sheet:not(.sheet-album) .sheet-body h1, .sheet-album h1 { font-size: min(9.6vw, 3rem); }
-}
-/* Short phones: tighter, so everything still fits on one screen */
-@media screen and (max-width: 40rem) and (max-height: 740px) {
-  .portrait { --card-w: min(100vw - 2 * var(--gutter), (100svh - 1.5rem) / 1.75); }
-  .dive-info > .dive-label, .scene-nav { margin-top: calc(var(--u) * 0.5); }
-  .dive-summary p { font-size: calc(var(--u) * 0.96); line-height: 1.34; }
-  .dive-fields > div { margin-top: calc(var(--u) * 0.4); }
-  .dive-sig .dive-label { margin-top: calc(var(--u) * 0.4); }
-  .dive-email { font-size: calc(var(--u) * 0.95); }
-  .dive-fields > .dive-posts { padding-bottom: calc(var(--u) * 0.4); }
-  .portrait:has(.dive-posts) { padding-bottom: calc(var(--u) * 1.1); }
-}
-
-/* ------------------------------------------------------------
-   13. Phones, sideways (wider than 40rem, under 500px tall), and any very short window
-   All water, like upright phones. The boater ID fills the screen in three columns.
-   ------------------------------------------------------------ */
-@media screen and (min-width: 40.01rem) and (max-height: 500px) {
-  body { --sheet-h: calc(100svh - 1.5rem); background: linear-gradient(to bottom, var(--sea-top), var(--sea-bottom)) no-repeat, var(--sea-bottom); }
-  body.home { position: fixed; inset: 0; overflow: hidden; }
-  .home-dock, .home-water, .site-footer { display: none; }
-  main { padding-top: 0.75rem; }
-  .page-moving main { clip-path: none; }
-
-  /* Three columns: the photo; name, skills and summary; card number, links and signature */
-  .portrait {
-    --card-w: calc(100vw - 2 * max(0.75rem, env(safe-area-inset-left))); --u: min(100vw / 55, 100svh / 28); --photo: calc(var(--u) * 15);
-    height: calc(100svh - 1.5rem); aspect-ratio: auto;
-    grid-template-columns: var(--photo) minmax(0, 1.45fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
-    grid-template-areas: "head head head" "photo label no" "photo name links" "photo nav links" "photo summary links" "photo summary sig";
-    column-gap: calc(var(--u) * 1.6);
-    --pad-t: calc(var(--u) * 0.6); --pad-x: calc(var(--u) * 1.2);
-    padding: var(--pad-t) var(--pad-x) calc(var(--u) * 0.5);
-  }
-  .portrait-card { aspect-ratio: auto; height: auto; align-self: stretch; }
-  .dive-head { --band-gap: calc(var(--u) * 0.5); margin-bottom: calc(var(--u) * 0.5); padding-bottom: calc(var(--rail-h) + var(--band-gap) + var(--u) * 0.8); }
-  .dive-no { justify-self: start; }
-  .dive-name { font-size: calc(var(--u) * 2.4); }
-  .scene-nav { margin-top: calc(var(--u) * 0.7); column-gap: calc(var(--u) * 0.9); }
-  .scene-button { font-size: calc(var(--u) * 0.92); }
-  .dive-summary { align-self: start; margin-top: calc(var(--u) * 0.6); }
-  .dive-summary p { line-height: 1.38; }
-  .dive-fields { grid-template-columns: 1fr; align-self: start; }
-  .dive-fields > div { margin-top: calc(var(--u) * 0.55); }
-  .dive-fields dd { font-size: calc(var(--u) * 0.95); }
-  .dive-email { font-size: calc(var(--u) * 0.95); }
-
-  /* The paper has no rail here either */
-  .sheet-paper { padding-left: 0; }
-  .sheet-paper::before, .sheet-head::before { display: none; }
-  .sheet:not(.sheet-album) .sheet-head, .sheet:not(.sheet-album) .sheet-body { padding-left: 1.75rem; }
-  .sheet-body::after { margin-left: -1.75rem; }
-}
-/* Phones, upright or sideways */
-@media screen and (max-width: 40rem), screen and (max-height: 500px) {
-  /* The paper only moves up and down. Code wraps instead of scrolling sideways, since a
-     sideways swipe no longer does anything. */
-  .sheet { overflow-x: hidden; touch-action: pan-y; overscroll-behavior-x: none; }
-  .sheet pre, .sheet pre code { white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; }
-}
-
-/* ------------------------------------------------------------
-   14. Print: plain pages, so the resume prints cleanly
+   11. Print
    ------------------------------------------------------------ */
 @media print {
-  .site-footer, .resume-actions, .skip { display: none; }
-  body { background: #fff; color: #000; font-size: 11pt; }
-  a { color: inherit; }
-  .wrap-wide { max-width: calc(64rem + 2 * var(--gutter)); }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 3vw, 2.25rem) 1.25rem; }
-  .shot-wide { grid-column: 1 / -1; }
-  .shot-link { border-radius: 0.75rem; }
-  .shot figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.75rem; margin-top: 0.7rem; }
+  :root { --page: #FFFFFF; --ink: #000000; --muted: #444444; --mark: #000000; --mid: #FFFFFF; --line: #BBBBBB; --pad: 0px; }
+  .site-head, .site-foot, .buttons, .skip, .post-nav, .up { display: none; }
+  body { font-size: 10.5pt; }
 }

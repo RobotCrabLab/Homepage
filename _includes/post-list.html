@@ -1,14 +1,21 @@
 {% comment %}
-  Every post and project in one list, newest first. Projects show their status.
-  include.count limits how many.
+  Every post and project in one list, newest first, with its summary. Projects show their status.
+  include.count limits how many; include.pictures shows a project's main picture under it (one set in its own file, not
+  the shared link-preview picture from _config.yml, which has a .path); include.level is the heading level.
 {% endcomment %}
+{% assign level = include.level | default: 3 %}
 {% assign max = include.count | default: 1000 %}
 {% assign entries = site.posts | concat: site.projects | sort: "date" | reverse %}
 <ul class="post-list">
   {% for post in entries limit: max %}
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    <span class="post-line"><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.status %} <span class="p-status">{{ post.status }}</span>{% endif %}</span>
+    <div class="post-what">
+      <h{{ level }}><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h{{ level }}>
+      {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    </div>
+    {% if post.status %}<p class="post-status">{{ post.status }}</p>{% endif %}
+    {% if include.pictures and post.image and post.image.path == nil %}<img class="post-pic" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy">{% endif %}
   </li>
   {% endfor %}
 </ul>

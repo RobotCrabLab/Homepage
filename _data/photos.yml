@@ -1,5 +1,5 @@
 # Photos shown on the Photography page, in this order.
-# Photos that aren't wide sit side by side in pairs, so keep pairs with a similar shape together.
+# Photos share rows in proportion to their shape, uncropped.
 #
 # To add a photo:
 #   1. Upload two copies to assets/images/photography/:
@@ -11,11 +11,13 @@
 #   title:  shown under the photo
 #   note:   optional second line (place, date, camera…)
 #   alt:    a short description for people using screen readers
-#   wide:   true for landscape shots that should span the full width
+#   wide:   true for landscape shots that usually show large (helps the browser pick a sharp copy)
+#   home:   true to show it on the home page too (three works best)
 #   width/height: the large image's size in pixels (keeps the page from jumping while loading)
 
 - file: red-tailed-hawk.jpg
   title: Red-tailed hawk
+  home: true
   note: Juvenile
   alt: Close portrait of a young red-tailed hawk in profile, with pale golden eyes and brown-streaked white chest feathers.
   width: 2000
@@ -30,6 +32,7 @@
 
 - file: burrowing-owl.jpg
   title: Burrowing owl
+  home: true
   alt: A burrowing owl with bright yellow eyes and white-spotted brown feathers, walking across sandy ground.
   wide: true
   width: 2000
@@ -43,6 +46,7 @@
 
 - file: black-crowned-night-heron.jpg
   title: Black-crowned night heron
+  home: true
   alt: A black-crowned night heron with a red eye and dark blue crown, tucked into a shrub full of red berries.
   width: 2000
   height: 1500

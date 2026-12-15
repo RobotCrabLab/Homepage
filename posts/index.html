@@ -1,6 +1,11 @@
 ---
 title: Posts
-intro: Things I've built, broken and rebuilt, notes on projects in progress, and the occasional tangent.
+layout: default
 ---
-{% include post-list.html %}
-<p class="feed-note">Follow along with the <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>.</p>
+<header class="page-head">
+  <h1>Posts</h1>
+  <p class="lede">Things I've built, broken and rebuilt, notes on projects in progress, and the occasional tangent.</p>
+</header>
+<div class="page-body posts-page">
+  {% include post-list.html pictures=true level=2 %}
+</div>

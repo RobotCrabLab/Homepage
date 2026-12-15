@@ -507,7 +507,7 @@
 <line x1="450" y1="416" x2="672" y2="416" class="thin"/>
 <line x1="450" y1="440" x2="672" y2="440" class="thin"/>
 <line x1="568" y1="416" x2="568" y2="462" class="thin"/>
-<text x="462" y="376" style="font:700 17px/1 Fraunces,Georgia,serif;letter-spacing:0">Breadboard Bay</text>
+<text x="462" y="376" style="font:700 17px/1 Libre Franklin,Arial,sans-serif;letter-spacing:0">Breadboard Bay</text>
 <text x="462" y="407" style="font-size:8.3px">SOLDERLESS BREADBOARD, 400 TIE POINTS</text>
 <text x="462" y="432" style="font-size:8.5px">DWG NO. BBB-001</text>
 <text x="578" y="432" style="font-size:8.5px">UNITS: MM</text>

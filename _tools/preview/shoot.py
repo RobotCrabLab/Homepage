@@ -2,7 +2,7 @@
 screenshots on a phone, a computer and a phone in dark mode.
 
 Setup (once per machine):
-  pip install python-liquid pyyaml markdown playwright --break-system-packages
+  pip install "python-liquid<2" pyyaml markdown playwright --break-system-packages
 Usage (from the repo root):
   python3 _tools/preview/shoot.py OUT_DIR [/ /posts/ ...]
 """

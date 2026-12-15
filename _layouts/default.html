@@ -3,31 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1E29" media="(prefers-color-scheme: dark)">
   {% seo %}
-  <link rel="preload" href="{{ '/assets/fonts/fraunces.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{{ '/assets/fonts/work-sans.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/libre-franklin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
   {% feed_meta %}
   <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </head>
-<body class="{{ page.body_class | default: 'page' }}">
-  {% include dock.svg %}
-  <div class="home-water" aria-hidden="true"></div>
+<body>
+  {% assign here = '' %}
+  {% if page.url == '/' %}{% assign here = 'home' %}{% endif %}
+  {% if page.url == '/resume' %}{% assign here = 'resume' %}{% endif %}
+  {% if page.url == '/photography' %}{% assign here = 'photography' %}{% endif %}
+  {% if page.collection == 'posts' or page.collection == 'projects' or page.url == '/posts/' %}{% assign here = 'posts' %}{% endif %}
   <a class="skip" href="#main">Skip to content</a>
-  <main id="main">
-    {% if page.body_class == 'home' %}{{ content }}{% else %}
-    {% assign kind = 'Notice' %}
-    {% if page.url == '/resume' %}{% assign kind = 'Crew record' %}{% endif %}
-    {% if page.collection == 'posts' or page.collection == 'projects' or page.url == '/posts/' %}{% assign kind = "Ship's log" %}{% endif %}
-    {% if page.url == '/photography' %}{% assign kind = 'Photo album' %}{% endif %}
-    <div class="sheet{% if page.url == '/photography' %} sheet-album{% endif %}"><div class="sheet-paper">
-      {% assign up = nil %}
-      {% if page.collection == 'posts' or page.collection == 'projects' %}{% assign up = 'Posts' %}{% assign up_url = '/posts/' %}{% endif %}
-      <div class="sheet-head"><a class="sheet-back" href="{{ '/' | relative_url }}">Home</a>{% if up %}<a class="sheet-back sheet-up" href="{{ up_url | relative_url }}">{{ up }}</a>{% endif %}<span class="sheet-org" aria-hidden="true">Breadboard Bay</span><span class="sheet-kind" aria-hidden="true">{{ kind }}</span></div>
-      <div class="sheet-body">{{ content }}</div>
-    </div></div>
-    {% endif %}
+  <header class="site-head">
+    <a class="site-name" href="{{ '/' | relative_url }}">Breadboard Bay</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if here == 'home' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/resume' | relative_url }}"{% if here == 'resume' %} aria-current="page"{% endif %}>Résumé</a>
+      <a href="{{ '/photography' | relative_url }}"{% if here == 'photography' %} aria-current="page"{% endif %}>Photography</a>
+      <a href="{{ '/posts/' | relative_url }}"{% if here == 'posts' %} aria-current="{% if page.url == '/posts/' %}page{% else %}true{% endif %}"{% endif %}>Posts</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    {{ content }}
   </main>
   {% include footer.html %}
 </body>

@@ -14,10 +14,15 @@ Every change committed to `main` rebuilds the site automatically within a minute
 | Photography page              | `_data/photos.yml` (photos in `assets/images/photography/`) |
 | Projects                      | one file per project in `_projects/` |
 | Blog posts                    | one file per post in `_posts/`     |
-| (both appear together on the Posts page, newest first, and the four newest on the home card) | |
+| (both appear together on the Posts page, newest first, and the four newest on the home page) | |
 | Colors and fonts              | `assets/css/style.css` (top of file) |
-| Animations and page changes   | `assets/js/site.js`                |
+| The full-size photo viewer    | `assets/js/site.js`                |
+| The Monterey Bay chart        | `_tools/chart/bay.py` draws `_includes/bay-chart.svg` |
 | Images                        | upload to `assets/images/`         |
+
+## Older versions
+
+The site as it was before the December 2026 redesign (the boater ID card and the animated bay) is on the branch `backup/boater-id-site-2026-12-15`.
 
 ## Add a project
 
@@ -48,6 +53,7 @@ Resize it to about 2000px wide and save a second copy about 900px wide with `-sm
   note: Optional second line
   alt: A short description of the photo
   wide: true            # only for landscape shots
+  home: true            # only to show it on the home page too (three works best)
   width: 2000
   height: 1333
 ```
@@ -59,6 +65,7 @@ Create a file in `_posts/` named with the date first, like `_posts/2026-11-02-fi
 ```
 ---
 title: First real post
+summary: One sentence shown under the title in the list of posts.
 tags: [electronics]
 ---
 

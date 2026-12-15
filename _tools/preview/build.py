@@ -55,6 +55,14 @@ def layout_chain(name, content, ctx):
 def defaults(kind):
     return {"posts": "post", "projects": "project"}.get(kind, "page")
 
+def fill(fm):
+    """Values from _config.yml's defaults that cover every page (the link-preview picture)."""
+    for d in cfg.get("defaults", []):
+        if not d["scope"].get("type"):
+            for k, v in d["values"].items():
+                if k != "layout": fm.setdefault(k, v)
+    return fm
+
 site = {**cfg, "data": {}, "time": __import__("datetime").datetime.now()}   # like Jekyll's site.time
 for f in os.listdir(os.path.join(SRC, "_data")):
     site["data"][f.rsplit(".", 1)[0]] = yaml.safe_load(open(os.path.join(SRC, "_data", f)))
@@ -67,7 +75,7 @@ for f in sorted(os.listdir(os.path.join(SRC, "_posts"))):
     url = cfg["permalink"].replace(":year", y).replace(":month", mo).replace(":title", slug)
     fm.update(date=datetime.datetime(int(y), int(mo), int(d)), url=url, collection="posts",
               tags=fm.get("tags", []), _body=body, _md=f.endswith(".md"), _kind="posts")
-    posts.append(fm)
+    posts.append(fill(fm))
 posts.sort(key=lambda p: p["date"], reverse=True)
 for i, p in enumerate(posts):
     p["next"] = posts[i - 1] if i > 0 else None
@@ -78,7 +86,7 @@ for f in sorted(os.listdir(os.path.join(SRC, "_projects"))):
     fm.update(url=cfg["collections"]["projects"]["permalink"].replace(":name", f.rsplit('.',1)[0]), collection="projects", _body=body, _md=True, _kind="projects")
     if isinstance(fm.get("date"), datetime.date) and not isinstance(fm["date"], datetime.datetime):
         fm["date"] = datetime.datetime.combine(fm["date"], datetime.time())   # like Jekyll, a date is a time
-    projects.append(fm)
+    projects.append(fill(fm))
 site["posts"], site["projects"] = posts, projects
 
 def emit(page):
@@ -108,5 +116,5 @@ for root, dirs, files in os.walk(SRC):
             url = "/" + re.sub(r"(index)?\.(html|md)$", "", rel).replace("\\", "/")
             if url != "/" and not url.endswith("/"): url += "/"
         fm.update(url=url, _body=body, _md=f.endswith(".md"), _kind="pages")
-        emit(fm)
+        emit(fill(fm))
 print("built", len(posts), "posts", len(projects), "projects")

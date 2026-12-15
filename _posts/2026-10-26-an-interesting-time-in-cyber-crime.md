@@ -1,5 +1,6 @@
 ---
 title: An interesting time in cyber crime
+summary: How a friend's podcast tip got me hooked on cybersecurity, and where to start listening.
 tags: [cybersecurity, podcasts]
 ---
 
