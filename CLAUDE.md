@@ -1,6 +1,6 @@
 # Breadboard Bay: notes for Claude
 
-Chris's personal site: portfolio, projects, blog, résumé and bird photography. Jekyll,
+Chris's personal site: portfolio, projects, blog, resume and bird photography. Jekyll,
 live at breadboardbay.com (domain from Namecheap; `CNAME` file, `baseurl: ""`), published automatically from `main`.
 Chris is an electronics technician in ocean research who also photographs birds.
 
@@ -25,12 +25,12 @@ touch**. Don't bring back cartoons, animated creatures or novelty labels unless 
 - For new art, show a mockup (or a few options) before building the final version.
 
 ## Pages
-- Header on every page: the name, then Home, Résumé, Photography, Posts (the current one underlined). On phones the links
+- Header on every page: the name, then Home, Resume, Photography, Posts (the current one underlined). On phones the links
   sit on one row under the name; they must still fit at 320px wide.
-- **Home** (`index.html`): headline, résumé summary and two buttons beside the chart (above it on tablets and phones);
+- **Home** (`index.html`): headline, resume summary and two buttons beside the chart (above it on tablets and phones);
   Electronics, Science and Leadership; jobs, certifications, education and publication from `_data/resume.yml`; the photos marked
   `home: true` in `_data/photos.yml`; the four newest posts.
-- **Résumé:** all from `_data/resume.yml`. The PDF behind "Download PDF" (`assets/chris-resume.pdf`) is made from the
+- **Resume:** all from `_data/resume.yml`. The PDF behind "Download PDF" (`assets/chris-resume.pdf`) is made from the
   page by `_tools/preview/resume_pdf.py`, two US Letter pages. Rerun it and commit the PDF whenever `_data/resume.yml` changes;
   it stops with an error if it would run past two pages.
 - **Photography:** photos share rows in proportion to their shape, same height across a row and never cropped.
@@ -49,6 +49,7 @@ touch**. Don't bring back cartoons, animated creatures or novelty labels unless 
   screenshots (setup steps are at the top of the file). The RSS feed only exists in the published build.
 - Keep edits minimal; change only what he asked. "N px" means pixels on the preview image he's looking at.
 - He uses an iPhone, so Safari matters.
+- Spell it "resume", with no accents, everywhere on the site.
 - Never mention GitHub Pages anywhere on the site.
 - The stylesheet and `site.js` are linked with `?v=` and the build time, so phones don't keep an old copy.
 

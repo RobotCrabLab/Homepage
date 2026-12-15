@@ -25,7 +25,7 @@
     <a class="site-name" href="{{ '/' | relative_url }}">Breadboard Bay</a>
     <nav class="site-nav" aria-label="Main">
       <a href="{{ '/' | relative_url }}"{% if here == 'home' %} aria-current="page"{% endif %}>Home</a>
-      <a href="{{ '/resume' | relative_url }}"{% if here == 'resume' %} aria-current="page"{% endif %}>Résumé</a>
+      <a href="{{ '/resume' | relative_url }}"{% if here == 'resume' %} aria-current="page"{% endif %}>Resume</a>
       <a href="{{ '/photography' | relative_url }}"{% if here == 'photography' %} aria-current="page"{% endif %}>Photography</a>
       <a href="{{ '/posts/' | relative_url }}"{% if here == 'posts' %} aria-current="{% if page.url == '/posts/' %}page{% else %}true{% endif %}"{% endif %}>Posts</a>
     </nav>

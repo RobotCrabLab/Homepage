@@ -1,4 +1,4 @@
-"""Make the downloadable résumé PDF (assets/chris-resume.pdf) from the résumé page.
+"""Make the downloadable resume PDF (assets/chris-resume.pdf) from the resume page.
 
     python3 _tools/preview/resume_pdf.py
 
@@ -55,12 +55,12 @@ def main():
         subprocess.run([sys.executable, os.path.join(HERE, "build.py"), SITE, out_site], check=True, stdout=subprocess.DEVNULL)
         page = open(os.path.join(out_site, "resume.html"), encoding="utf-8").read()
         art = page[page.index("<article"):page.index("</article>") + len("</article>")]
-        # The page's own header (the "Résumé" heading, its buttons and links) is for the screen;
+        # The page's own header (the "Resume" heading, its buttons and links) is for the screen;
         # the PDF gets a name band instead, then the same summary and sections, word for word.
         lede = re.search(r'<p class="lede">.*?</p>', art, re.S).group(0)
         body = art[art.index("</header>") + len("</header>"):art.rindex("</article>")]
         fonts = "file://" + os.path.join(SITE, "assets", "fonts")
-        html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chris, résumé</title>
+        html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chris, resume</title>
 <style>{CSS.replace("FONTS", fonts)}</style></head><body>
 <div class="top"><h1>Chris</h1><a class="site" href="mailto:chris@breadboardbay.com">chris@breadboardbay.com</a></div>
 {lede}{body}</body></html>"""
@@ -80,7 +80,7 @@ def main():
     pages = len(re.findall(rb"/Type\s*/Page[^s]", open(OUT, "rb").read()))
     print(f"{OUT}: {pages} page(s)")
     if pages > MAX_PAGES:
-        sys.exit(f"The résumé runs to {pages} pages; tighten the layout in {__file__} to fit {MAX_PAGES}.")
+        sys.exit(f"The resume runs to {pages} pages; tighten the layout in {__file__} to fit {MAX_PAGES}.")
 
 
 if __name__ == "__main__":

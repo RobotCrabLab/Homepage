@@ -1,10 +1,10 @@
 ---
 title: Welcome to Breadboard Bay
-summary: "What this site is for and how it's built: a home for my projects, résumé, writing and bird photos."
+summary: "What this site is for and how it's built: a home for my projects, resume, writing and bird photos."
 tags: [website]
 ---
 
-Breadboard Bay is my corner of the internet, an imaginary bay where the sea life and the machines are built out of solderless breadboards. It's here to bring my two worlds together, electronics and the ocean, and to give my projects, résumé, writing and bird photos a home.
+Breadboard Bay is my corner of the internet, an imaginary bay where the sea life and the machines are built out of solderless breadboards. It's here to bring my two worlds together, electronics and the ocean, and to give my projects, resume, writing and bird photos a home.
 
 <figure class="drawing">{% include breadboard-drawing.svg %}</figure>
 

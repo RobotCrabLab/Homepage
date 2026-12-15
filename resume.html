@@ -1,12 +1,12 @@
 ---
-title: Résumé
+title: Resume
 permalink: /resume
 layout: default
 ---
 {% assign r = site.data.resume %}
 <article class="resume">
   <header class="page-head page-head-sea">
-    <h1>Résumé</h1>
+    <h1>Resume</h1>
     <p class="lede">{{ r.summary }}</p>
     <p class="buttons resume-actions">
       {% if r.pdf != "" %}<a class="button" href="{{ r.pdf | relative_url }}" download="Chris-Resume.pdf">Download PDF</a>{% endif %}

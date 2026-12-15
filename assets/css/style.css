@@ -7,7 +7,7 @@
    4. Home
    5. The bay chart
    6. Page headings, buttons, shared pieces
-   7. Résumé
+   7. Resume
    8. Photography
    9. Posts
    10. Phones
@@ -160,7 +160,7 @@ a:hover { color: var(--ink); }
 .button-line:hover { background: none; color: var(--ink); }
 
 /* ------------------------------------------------------------
-   7. Résumé
+   7. Resume
    ------------------------------------------------------------ */
 .resume > section { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.6fr); gap: 1.5rem 4rem; align-items: start; padding: 3rem var(--pad); }
 .resume > section + section { border-top: 1px solid var(--line); }
