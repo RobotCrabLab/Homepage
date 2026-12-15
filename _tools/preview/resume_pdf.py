@@ -27,7 +27,7 @@ a { color: inherit; text-decoration: none; }
 /* the name band across the top */
 .top { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2.2pt solid #1C2B36; padding-bottom: 5pt; margin-bottom: 7pt; }
 .top h1 { font: 700 24pt/1 "Libre Franklin", sans-serif; color: #1C2B36; margin: 0; letter-spacing: -0.01em; }
-.top .site { font: 600 10pt/1 "Libre Franklin", sans-serif; color: #9C1458; }
+.top .site { font: 600 10pt/1 "Libre Franklin", sans-serif; color: #A13D2D; }
 .lede { margin: 0 0 9pt; font-size: 9.6pt; color: #33434b; }
 h2 { font: 700 11.5pt/1 "Libre Franklin", sans-serif; color: #1C2B36; margin: 9pt 0 5pt; padding-bottom: 3pt; border-bottom: 0.8pt solid #BFDDEA; break-after: avoid; }
 ol, ul { margin: 0; padding: 0; list-style: none; }

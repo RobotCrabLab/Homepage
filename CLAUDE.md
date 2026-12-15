@@ -10,8 +10,8 @@ touch**. Don't bring back cartoons, animated creatures or novelty labels unless 
 
 ## The design: a harbor chart
 - The colors are a printed nautical chart's: white for deep water, two blues for shallower water, buff for
-  land, dark ink, and magenta for anything to notice (links, buttons, the current page). Magenta is
-  the only accent. All colors are variables at the top of `assets/css/style.css`, with a night version for dark
+  land, dark ink, and a muted brick red (`#A13D2D`) for anything to notice (links, buttons, the current page). It is the only accent. Chris
+  wants it muted and stylized: never pink (in dark mode either) and never a bright, plain red. All colors are variables at the top of `assets/css/style.css`, with a night version for dark
   mode, which follows the device's setting (no switch on the site). Check both.
 - Type: Libre Franklin for everything, and Libre Caslon Text italic only for names written on water in the
   chart. Both are served from `assets/fonts/`.
