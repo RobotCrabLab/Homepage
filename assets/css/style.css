@@ -28,7 +28,7 @@
   --page: #FFFFFF;
   --ink: #1C2B36;
   --muted: #4C6070;
-  --mark: #9C1458;          /* links, the current page, Moss Landing's ring */
+  --mark: #9C1458;          /* links, the current page, the rings on the chart */
   --button: #9C1458;
   --button-ink: #FFFFFF;
   --deep: #FFFFFF;
@@ -110,7 +110,7 @@ a:hover { color: var(--ink); }
 .hero-words { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.5rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5.5rem) var(--pad); }
 .hero-words h1 { font-size: clamp(2rem, 1.1rem + 2.1vw, 3rem); text-wrap: pretty; }
 .hero-words p { max-width: 56ch; font-size: 1.125rem; }
-.hero-chart { position: relative; min-height: clamp(26rem, 46vw, 43rem); overflow: hidden; }
+.hero-chart { position: relative; min-height: clamp(26rem, 46vw, 52rem); overflow: hidden; }
 .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 3.5rem; padding: 3.5rem var(--pad); border-bottom: 1px solid var(--line); background: var(--mid); }
 .areas h2 { margin-bottom: 0.625rem; font-size: 1.5rem; }
 .band { padding: 4.5rem var(--pad); }
@@ -259,7 +259,7 @@ a:hover { color: var(--ink); }
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-words { padding-right: var(--pad); }
   .hero-words h1 { font-size: clamp(1.9375rem, 1.35rem + 2.6vw, 3rem); }
-  .hero-chart { min-height: 0; height: clamp(20rem, 62vw, 32rem); }
+  .hero-chart { min-height: 0; height: clamp(20rem, 66vw, 38rem); }
   .areas { gap: 2.25rem; }
   .gallery { --row: 12rem; }
   .gallery-home { --row: calc((100vw - 2 * var(--pad)) / 2.5); }

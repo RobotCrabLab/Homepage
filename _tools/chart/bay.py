@@ -93,15 +93,20 @@ k = rdp(k, .35); print('shore points', len(k))
 shore = 'M'+'L'.join(f'{a:.1f} {b:.1f}' for a, b in k)+f'L1500 {k[-1][1]:.0f}L1500 {k[0][1]:.0f}Z'
 L = [10, 20, 35, 50, 75, 100, 130, 160, 200, 240, 290, 340, 400, 460]
 # the shallows run a little under the land so no gap shows along the shore
+# Santa Cruz: the point on the shore nearest the wharf
+wx, wy = px(-122.022, 36.962); i = np.hypot(X-wx, Y-wy).argmin(); CX, CY = round(float(X[i])), round(float(Y[i]))
+print('Santa Cruz', CX, CY, 'from', wx, wy)
 svg = f'''<!-- Monterey Bay as a nautical chart, for the home page. The shoreline is real (GSHHG full resolution);
      the depth contours are stylised, not soundings. Made by _tools/chart/bay.py. Colors are set in style.css. -->
-<svg class="bay-chart" viewBox="540 0 900 640" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Chart of Monterey Bay, with the submarine canyon running out from Moss Landing" focusable="false">
+<svg class="bay-chart" viewBox="540 0 900 640" preserveAspectRatio="xMaxYMin slice" role="img" aria-label="Chart of Monterey Bay, marking Santa Cruz and Moss Landing, with the submarine canyon running out from Moss Landing" focusable="false">
 <path class="sea-shoal" d="M530 -10H1450V650H530Z"></path>
 <path class="sea-mid" d="{fill(35, 99999)}"></path><path class="sea-deep" d="{fill(100, 99999)}"></path>
 <g class="contours">'''+''.join(f'<path{" class=" + chr(34) + "index" + chr(34) if v in (50, 100, 200, 340) else ""} d="{lines(v)}"></path>' for v in L)+f'''</g>
 <path class="land" d="{shore}"></path>
 <text class="sea-name bay-name" x="1012" y="196">Monterey Bay</text>
 <text class="sea-name canyon-name" transform="translate(776 474) rotate(-16)">Monterey Canyon</text>
+<circle class="mark-ring" cx="{CX}" cy="{CY}" r="14"></circle><circle class="mark-dot" cx="{CX}" cy="{CY}" r="4.5"></circle>
+<text class="place" x="{CX}" y="{CY-23}" text-anchor="middle">Santa Cruz</text>
 <circle class="mark-ring" cx="{X0}" cy="{Y0}" r="14"></circle><circle class="mark-dot" cx="{X0}" cy="{Y0}" r="4.5"></circle>
 <text class="place" x="{X0+24}" y="{Y0-3}">Moss</text><text class="place" x="{X0+24}" y="{Y0+17}">Landing</text>
 </svg>
