@@ -1,6 +1,7 @@
 # Your resume lives here. Edit the text; keep the indentation the same.
 # Add another job by copying a whole "- role:" block.
 
+# The summary is at the top of the PDF only; the home page has its own introduction (index.html).
 summary: >-
   I work hands-on developing advanced scientific instruments designed for
   cutting-edge ocean exploration and analysis. From prototyping to field-ready

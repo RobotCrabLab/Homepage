@@ -1,11 +1,10 @@
 ---
 layout: default
 ---
-{% assign r = site.data.resume %}
 <section class="hero">
   <div class="hero-words">
-    <h1>I'm {{ site.author }}. I build the electronics behind ocean research.</h1>
-    <p>{{ r.summary }}</p>
+    <h1>I'm {{ site.author }}, an electronics technician with a background in marine&nbsp;science.</h1>
+    <p>I bring precision, reliability and curiosity to hands-on work: building and repairing electronics, collecting data in the field and the lab, leading teams and training people. Right now I build electronics for ocean research.</p>
     <p class="buttons"><a class="button" href="{{ '/resume' | relative_url }}">Read my resume</a><a class="button button-line" href="mailto:{{ site.email }}">Email me</a></p>
   </div>
   <div class="hero-chart">{% include bay-chart.svg %}</div>
@@ -26,30 +25,6 @@ layout: default
   </div>
 </section>
 
-<section class="split band">
-  <div class="split-head"><h2>Experience</h2><p><a href="{{ '/resume' | relative_url }}">See the full resume</a></p></div>
-  <ul class="jobs">
-    {% for job in r.experience %}
-    <li><span class="job-when">{{ job.dates }}</span><span class="job-what"><strong>{{ job.role }}</strong><span>{{ job.org }}</span></span></li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="trio">
-  <div>
-    <h2>Certifications</h2>
-    {% for c in r.certifications %}<p><strong>{{ c.name }}</strong><br>{{ c.issuer }}</p>{% endfor %}
-  </div>
-  <div>
-    <h2>Education</h2>
-    {% for e in r.education %}<p><strong>{{ e.degree }}</strong><br>{{ e.org }}, {{ e.dates }}</p>{% endfor %}
-  </div>
-  <div>
-    <h2>Publication</h2>
-    {% for p in r.publications limit: 1 %}<p><a href="{{ p.url }}">{{ p.title }}</a><br><em>{{ p.journal }}</em>, {{ p.year }}</p>{% endfor %}
-  </div>
-</section>
-
 <!-- The photos marked "home: true" in _data/photos.yml -->
 <section class="band home-photos">
   <div class="row-head"><h2>Photography</h2><p><a href="{{ '/photography' | relative_url }}">See all {{ site.data.photos | size }} photos</a></p></div>
@@ -67,5 +42,5 @@ layout: default
 
 <section class="split band ruled">
   <div class="split-head"><h2>Posts</h2><p><a href="{{ '/posts/' | relative_url }}">See all posts</a></p></div>
-  {% include post-list.html count=4 %}
+  {% include post-list.html count=4 titles=true %}
 </section>

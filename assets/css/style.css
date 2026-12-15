@@ -108,24 +108,15 @@ a:hover { color: var(--ink); }
    ------------------------------------------------------------ */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); border-bottom: 1px solid var(--line); }
 .hero-words { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.5rem, 3vw, 3rem) clamp(2.5rem, 5vw, 5.5rem) var(--pad); }
-.hero-words h1 { font-size: clamp(2.125rem, 1.1rem + 2.7vw, 3.5rem); }
+.hero-words h1 { font-size: clamp(2rem, 1.1rem + 2.1vw, 3rem); text-wrap: pretty; }
 .hero-words p { max-width: 56ch; font-size: 1.125rem; }
 .hero-chart { position: relative; min-height: clamp(26rem, 46vw, 43rem); overflow: hidden; }
-.areas, .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 3.5rem; padding-inline: var(--pad); }
-.areas { padding-block: 3.5rem; border-bottom: 1px solid var(--line); background: var(--mid); }
+.areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem 3.5rem; padding: 3.5rem var(--pad); border-bottom: 1px solid var(--line); background: var(--mid); }
 .areas h2 { margin-bottom: 0.625rem; font-size: 1.5rem; }
 .band { padding: 4.5rem var(--pad); }
 .ruled { border-top: 1px solid var(--line); }
 .split { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3.6fr); gap: 1.75rem 4rem; align-items: start; }
 .split-head h2 + p { margin-top: 0.5rem; }
-.jobs li { display: grid; grid-template-columns: 11.875rem minmax(0, 1fr); gap: 0.125rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-.jobs li:first-child { padding-top: 0.25rem; border-top: 0; }
-.job-when { color: var(--muted); }
-.job-what strong { display: block; font-size: 1.1875rem; }
-.trio { padding-bottom: 4.5rem; }
-.trio h2 { margin-bottom: 0.875rem; font-size: 1.375rem; }
-.trio p + p { margin-top: 0.75rem; }
-.home-photos { padding-top: 0; }
 .row-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 1.375rem; }
 
 /* ------------------------------------------------------------
@@ -214,7 +205,9 @@ a:hover { color: var(--ink); }
    9. Posts
    ------------------------------------------------------------ */
 .post-list li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0.375rem 2rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.split .post-list li { padding-block: 1.125rem; }
 .split .post-list li:first-child { padding-top: 0.25rem; border-top: 0; }
+.split .post-what h3 { margin-bottom: 0; }
 .post-list time, .post-status { color: var(--muted); }
 .post-what :is(h2, h3) { margin-bottom: 0.375rem; font-size: 1.3125rem; line-height: 1.3; }
 .post-what a { color: var(--ink); text-decoration-color: var(--mark); text-decoration-thickness: 2px; }
@@ -265,15 +258,15 @@ a:hover { color: var(--ink); }
 @media (max-width: 56rem) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-words { padding-right: var(--pad); }
-  .hero-words h1 { font-size: clamp(2.125rem, 1.5rem + 3vw, 3.25rem); }
+  .hero-words h1 { font-size: clamp(1.9375rem, 1.35rem + 2.6vw, 3rem); }
   .hero-chart { min-height: 0; height: clamp(20rem, 62vw, 32rem); }
-  .areas, .trio { gap: 2.25rem; }
+  .areas { gap: 2.25rem; }
   .gallery { --row: 12rem; }
   .gallery-home { --row: calc((100vw - 2 * var(--pad)) / 2.5); }
   .gallery-home .shot:nth-child(2) { order: 1; flex-basis: 100%; }
 }
 @media (max-width: 48rem) {
-  .areas, .trio { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .areas { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .split, .resume > section { grid-template-columns: minmax(0, 1fr); }
   .split-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1.5rem; }
   .split-head h2 + p { margin-top: 0; }
@@ -288,12 +281,8 @@ a:hover { color: var(--ink); }
   .hero-words { gap: 1.25rem; padding-block: 2.25rem; }
   .hero-words p { font-size: 1.0625rem; }
   .band { padding-block: 3rem; }
-  .home-photos { padding-top: 0; }
   .areas { padding-block: 2.5rem; }
-  .trio { padding-bottom: 3rem; }
   .lede { font-size: 1.0625rem; }
-  .jobs li { grid-template-columns: minmax(0, 1fr); }
-  .job-when { font-size: 0.9375rem; }
   /* the lettering on the chart, larger so it still reads */
   .bay-name { font-size: 31px; letter-spacing: 3px; transform: translate(-46px, 4px); }
   .canyon-name { font-size: 27px; letter-spacing: 0; }
@@ -316,6 +305,7 @@ a:hover { color: var(--ink); }
 @media (max-width: 21.5rem) {
   .site-nav { gap: 0.5rem; }
   .site-nav a { font-size: 0.9375rem; }
+  .canyon-name { display: none; }   /* it would run off the edge */
 }
 
 /* ------------------------------------------------------------

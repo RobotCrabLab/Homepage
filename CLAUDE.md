@@ -27,12 +27,14 @@ touch**. Don't bring back cartoons, animated creatures or novelty labels unless 
 ## Pages
 - Header on every page: the name, then Home, Resume, Photography, Posts (the current one underlined). On phones the links
   sit on one row under the name; they must still fit at 320px wide.
-- **Home** (`index.html`): headline, resume summary and two buttons beside the chart (above it on tablets and phones);
-  Electronics, Science and Leadership; jobs, certifications, education and publication from `_data/resume.yml`; the photos marked
-  `home: true` in `_data/photos.yml`; the four newest posts.
+- **Home** (`index.html`): its own headline and introduction (Chris's whole skillset, with a line on ocean research) and two
+  buttons beside the chart (above it on tablets and phones); Electronics, Science and Leadership; the photos marked `home: true`
+  in `_data/photos.yml`; the titles of the four newest posts.
 - **Resume:** all from `_data/resume.yml`. The PDF behind "Download PDF" (`assets/chris-resume.pdf`) is made from the
-  page by `_tools/preview/resume_pdf.py`, two US Letter pages. Rerun it and commit the PDF whenever `_data/resume.yml` changes;
-  it stops with an error if it would run past two pages.
+  page by `_tools/preview/resume_pdf.py`, two US Letter pages, plus the `summary:`, which appears only there. Rerun it and commit
+  the PDF whenever `_data/resume.yml` changes; it stops with an error if it would run past two pages.
+- **Say things once:** Chris doesn't want the same text on two pages. Jobs, education, certifications and the publication
+  are only on Resume, and post summaries only in the `/posts/` list.
 - **Photography:** photos share rows in proportion to their shape, same height across a row and never cropped.
   Selecting one opens it full size (`site.js`, the site's only script).
 - **Posts:** blog posts (`_posts/`) and projects (`_projects/`) are one category. `/posts/` lists both, newest

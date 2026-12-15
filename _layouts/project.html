@@ -5,7 +5,6 @@ layout: default
   <header class="page-head">
     <p class="up"><a href="{{ '/posts/' | relative_url }}">All posts</a></p>
     <h1>{{ page.title }}</h1>
-    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
     <dl class="facts">
       {% if page.date %}<div><dt>Posted</dt><dd>{{ page.date | date: "%B %-d, %Y" }}</dd></div>{% endif %}
       {% if page.status %}<div><dt>Status</dt><dd>{{ page.status }}</dd></div>{% endif %}

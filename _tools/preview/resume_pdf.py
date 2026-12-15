@@ -7,7 +7,8 @@ PDF always says exactly what the page says), lays them out for US Letter paper i
 fonts and colors, and checks the result is no more than two pages. Run it again whenever
 _data/resume.yml changes, and commit the new PDF.
 """
-import os, re, subprocess, sys, tempfile
+import html, os, re, subprocess, sys, tempfile
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -56,16 +57,18 @@ def main():
         page = open(os.path.join(out_site, "resume.html"), encoding="utf-8").read()
         art = page[page.index("<article"):page.index("</article>") + len("</article>")]
         # The page's own header (the "Resume" heading, its buttons and links) is for the screen;
-        # the PDF gets a name band instead, then the same summary and sections, word for word.
-        lede = re.search(r'<p class="lede">.*?</p>', art, re.S).group(0)
+        # the PDF gets a name band instead, the summary from
+        # _data/resume.yml (not shown on the site), then the same sections, word for word.
+        summary = yaml.safe_load(open(os.path.join(SITE, "_data", "resume.yml"), encoding="utf-8"))["summary"]
+        lede = f'<p class="lede">{html.escape(summary, quote=False)}</p>'
         body = art[art.index("</header>") + len("</header>"):art.rindex("</article>")]
         fonts = "file://" + os.path.join(SITE, "assets", "fonts")
-        html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chris, resume</title>
+        doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Chris, resume</title>
 <style>{CSS.replace("FONTS", fonts)}</style></head><body>
 <div class="top"><h1>Chris</h1><a class="site" href="mailto:chris@breadboardbay.com">chris@breadboardbay.com</a></div>
 {lede}{body}</body></html>"""
         src = os.path.join(tmp, "resume-print.html")
-        open(src, "w", encoding="utf-8").write(html)
+        open(src, "w", encoding="utf-8").write(doc)
 
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
