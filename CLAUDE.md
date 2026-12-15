@@ -27,12 +27,13 @@ touch**. Don't bring back cartoons, animated creatures or novelty labels unless 
 ## Pages
 - Header on every page: the name, then Home, Resume, Photography, Posts (the current one underlined). On phones the links
   sit on one row under the name; they must still fit at 320px wide.
-- **Home** (`index.html`): its own headline and introduction (Chris's whole skillset, with a line on ocean research) and two
+- **Home** (`index.html`): headline, introduction (the `summary:` in `_data/resume.yml`) and two
   buttons beside the chart (above it on tablets and phones); Electronics, Science and Leadership; the photos marked `home: true`
   in `_data/photos.yml`; the titles of the four newest posts.
 - **Resume:** all from `_data/resume.yml`. The PDF behind "Download PDF" (`assets/chris-resume.pdf`) is made from the
-  page by `_tools/preview/resume_pdf.py`, two US Letter pages, plus the `summary:`, which appears only there. Rerun it and commit
+  page by `_tools/preview/resume_pdf.py`, two US Letter pages, plus the `summary:` (not on the Resume page itself). Rerun it and commit
   the PDF whenever `_data/resume.yml` changes; it stops with an error if it would run past two pages.
+- `summary_ocean:` in `_data/resume.yml` is a backup of Chris's earlier, ocean-focused introduction. Keep it; it isn't shown.
 - **Say things once:** Chris doesn't want the same text on two pages. Jobs, education, certifications and the publication
   are only on Resume, and post summaries only in the `/posts/` list.
 - **Photography:** photos share rows in proportion to their shape, same height across a row and never cropped.

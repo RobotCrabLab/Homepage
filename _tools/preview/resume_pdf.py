@@ -58,7 +58,7 @@ def main():
         art = page[page.index("<article"):page.index("</article>") + len("</article>")]
         # The page's own header (the "Resume" heading, its buttons and links) is for the screen;
         # the PDF gets a name band instead, the summary from
-        # _data/resume.yml (not shown on the site), then the same sections, word for word.
+        # _data/resume.yml (also the home page's introduction), then the same sections, word for word.
         summary = yaml.safe_load(open(os.path.join(SITE, "_data", "resume.yml"), encoding="utf-8"))["summary"]
         lede = f'<p class="lede">{html.escape(summary, quote=False)}</p>'
         body = art[art.index("</header>") + len("</header>"):art.rindex("</article>")]
